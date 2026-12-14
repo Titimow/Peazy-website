@@ -166,7 +166,7 @@
 </div></section>
 
 <!-- 4 HOST -->
-<section id="host" class="sec-grey"><div class="ia-wrap">
+<section id="host" class="sec-white"><div class="ia-wrap">
 <div class="ia-h"><span class="ia-tag">4 · peazy where your people work</span>
 <h2>Claude or Gemini is the voice. Peazy is the brain.</h2>
 <p class="lede">Reps do not want another screen, and they do not want to type. Peazy plugs into the assistant your company already runs, over MCP. The assistant brings the conversation. Peazy brings everything that matters about price: the data, the maths, the judgement and the proof. Ask something below and watch the brain work.</p></div>
@@ -174,13 +174,19 @@
 <div class="br-row br-if"><span class="br-lab">The voice <small>any MCP assistant</small></span>
 <span class="br-chip" data-bh="claude">Claude</span><span class="br-chip" data-bh="gemini">Gemini</span><span class="br-chip" data-bh="other">Other assistants</span><span class="br-chip" data-bh="voice">Voice</span></div>
 <div class="br-mcp" aria-hidden="true"><span>ask ↓</span><i></i><span>↑ answer as a tile</span></div>
-<div class="br-core"><div class="br-title"><img src="peazy-mark-reversed.svg" alt=""><span><b class="hand">the peazy brain</b><small>The assistant holds no pricing knowledge of its own. Everything it says about price comes from here, with the reasons.</small></span></div>
+<div class="br-core"><div class="br-title"><img src="peazy-mark.svg" alt="Peazy"><span><b class="hand">peazy <span class="hl">the brain</span></b><small>The assistant holds no pricing knowledge of its own. Everything it says about price comes from here, with the reasons.</small></span></div>
 <div class="br-lobes">
 <div class="lobe" data-l="mem"><span class="ic"><svg class="icon"><use href="#i-db"/></svg></span><b>Memory</b><small>One governed source of price, cost, customer and contract data. Nothing is overwritten, so it can say what was true on any date.</small></div>
 <div class="lobe" data-l="eng"><span class="ic"><svg class="icon"><use href="#i-trend"/></svg></span><b>Hard maths</b><small>Waterfalls, floors, indexation, margin bridges. Deterministic and auditable. A model never improvises a price.</small></div>
 <div class="lobe" data-l="agt"><span class="ic"><svg class="icon"><use href="#i-bolt"/></svg></span><b>Agents</b><small>Read contracts, spot patterns, write briefings. They reason over the same data and only ever propose.</small></div>
 <div class="lobe" data-l="gov"><span class="ic"><svg class="icon"><use href="#i-lock"/></svg></span><b>Guardrails and proof</b><small>Approvals, permissions and an append-only audit log. Every answer carries its because.</small></div>
-</div></div>
+</div>
+<div class="kg"><div class="kg-h"><b class="hand">its memory is a graph</b><span>Customers, products, contracts, segments, rules and quotes are all connected. That is why every answer can show its path.</span></div>
+<div class="kg-q seg" id="kg-q" role="group" aria-label="Ask the graph"></div>
+<div class="kg-stage"><canvas id="kg-cv" role="img" aria-label="Knowledge graph of prices, customers, contracts and rules. Drag nodes to explore."></canvas><div class="kg-tip" id="kg-tip" hidden></div></div>
+<div class="kg-cap" id="kg-cap">Drag a node, click one to see its neighbours, or ask a question.</div>
+<div class="legend kg-l" id="kg-l"></div></div>
+</div>
 <div class="br-mcp" aria-hidden="true"><span>reads ↓</span><i></i><span>↑ signed prices</span></div>
 <div class="br-row br-sys"><span class="br-lab">Your systems <small>stay the system of record</small></span><span class="br-chip">ERP</span><span class="br-chip">CRM</span><span class="br-chip">Invoices</span><span class="br-chip">Market data</span><span class="br-chip">Contracts</span></div>
 </div>

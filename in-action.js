@@ -656,6 +656,124 @@ function gate(a, row, steps, tok) {
 }
 buildAgents();
 
+
+/* =========================================================
+   KNOWLEDGE GRAPH: the brain's memory
+   ========================================================= */
+var kgRun = function () {};
+(function () {
+  var cv = $('#kg-cv'); if (!cv) return;
+  var ctx = cv.getContext('2d'), tip = $('#kg-tip'), cap = $('#kg-cap');
+  var TYPES = { customer: ['Customer', '#5444AC'], product: ['Product', '#F6D140'], segment: ['Segment and cluster', '#7AA23C'], contract: ['Contract clause', '#23194A'], pricelist: ['Price list version', '#B9B2DA'], rule: ['Rule and guardrail', '#F1A5B7'], data: ['Source data', '#9BD3C7'], quote: ['Quote', '#F6D140'] };
+  var H = [
+    ['q', 'Quote Q-2041', 'quote'], ['cw', 'Hotel Chain West', 'customer'], ['lg', 'Laundry Group North', 'customer'], ['fp', 'Food Plant Delta', 'customer'], ['hn', 'Hospital Network East', 'customer'],
+    ['foam', 'Foam cleaner 20 L', 'product'], ['seg', 'Segment: Hospitality, Tier B', 'segment'], ['floor', 'Margin floor 30%', 'rule'], ['cost', 'Cost snapshot', 'data'], ['erp', 'ERP', 'data'],
+    ['clause', 'Clause 7.2: indexation', 'contract'], ['idx', 'Raw material index', 'data'], ['pl', 'Price list v3', 'pricelist'], ['clus', 'Peer cluster: Hospitality', 'segment'], ['clus2', 'Peer cluster: Healthcare', 'segment'],
+    ['sig', 'Signal: 26 days quiet', 'rule'], ['appr', 'Approval rule', 'rule'], ['crm', 'CRM: renewal in 3 weeks', 'data'], ['hist', 'Quote history', 'data'], ['play', 'Pricing playbook', 'rule']
+  ];
+  var HE = [['q', 'cw'], ['q', 'foam'], ['q', 'appr'], ['q', 'hist'], ['cw', 'seg'], ['seg', 'floor'], ['foam', 'cost'], ['cost', 'erp'], ['cw', 'clus'], ['cw', 'crm'], ['cw', 'hist'], ['lg', 'clause'], ['fp', 'clause'], ['clause', 'idx'], ['clause', 'pl'], ['clause', 'play'], ['pl', 'foam'], ['pl', 'cw'], ['pl', 'lg'], ['hn', 'sig'], ['hn', 'hist'], ['hn', 'clus2'], ['lg', 'seg'], ['fp', 'seg'], ['appr', 'floor'], ['idx', 'erp']];
+  var nodes = [], edges = [], byId = {}, seed = 11;
+  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+  function add(id, label, type, hub) { var n = { id: id, label: label, type: type, hub: !!hub, x: 0, y: 0, vx: 0, vy: 0, r: hub ? (type === 'quote' ? 11 : 8) : 3.6, adj: [] }; nodes.push(n); byId[id] = n; return n; }
+  function link(a, b) { if (!byId[a] || !byId[b]) return; edges.push({ a: byId[a], b: byId[b], id: a + '|' + b }); byId[a].adj.push(b); byId[b].adj.push(a); }
+  H.forEach(function (h) { add(h[0], h[1], h[2], true); });
+  HE.forEach(function (e) { link(e[0], e[1]); });
+  var i;
+  for (i = 0; i < 23; i++) { add('c' + i, 'Customer ' + (i + 101), 'customer'); link('c' + i, 'clus'); if (i % 3 === 0) link('c' + i, 'seg'); if (i % 4 === 0) link('c' + i, 'pl'); }
+  for (i = 0; i < 9; i++) { add('d' + i, 'Customer ' + (i + 301), 'customer'); link('d' + i, 'clus2'); if (i % 2) link('d' + i, 'pl'); }
+  for (i = 0; i < 6; i++) { add('k' + i, 'Clause ' + (i + 1), 'contract'); link('k' + i, 'idx'); link('k' + i, 'pl'); }
+  for (i = 0; i < 5; i++) { add('p' + i, 'Product ' + (i + 1), 'product'); link('p' + i, 'pl'); link('p' + i, 'c' + (i * 4)); }
+  var W = 0, Hh = 0, dpr = 1;
+  function size() { dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; Hh = cv.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  function init() { size(); nodes.forEach(function (n) { n.x = W / 2 + (rnd() - .5) * W * .7; n.y = Hh / 2 + (rnd() - .5) * Hh * .7; }); for (var k = 0; k < 260; k++) step(1); }
+  function step(alpha) {
+    var j, k, a, b, dx, dy, d2, d, f;
+    for (j = 0; j < nodes.length; j++) for (k = j + 1; k < nodes.length; k++) {
+      a = nodes[j]; b = nodes[k]; dx = a.x - b.x; dy = a.y - b.y; d2 = dx * dx + dy * dy + 40; f = (a.hub && b.hub ? 5200 : 1700) / d2; d = Math.sqrt(d2);
+      dx = dx / d * f; dy = dy / d * f; a.vx += dx; a.vy += dy; b.vx -= dx; b.vy -= dy;
+    }
+    edges.forEach(function (e) { dx = e.b.x - e.a.x; dy = e.b.y - e.a.y; d = Math.sqrt(dx * dx + dy * dy) || 1; var L = e.a.hub && e.b.hub ? 95 : 55; f = (d - L) * 0.018; dx = dx / d * f; dy = dy / d * f; e.a.vx += dx; e.a.vy += dy; e.b.vx -= dx; e.b.vy -= dy; });
+    nodes.forEach(function (n) {
+      n.vx += (W / 2 - n.x) * 0.0016; n.vy += (Hh / 2 - n.y) * 0.0022;
+      if (n.drag) { n.vx = n.vy = 0; return; }
+      n.vx *= 0.82; n.vy *= 0.82; n.x += n.vx * alpha; n.y += n.vy * alpha;
+      n.x = Math.max(16, Math.min(W - 16, n.x)); n.y = Math.max(34, Math.min(Hh - 16, n.y));
+    });
+  }
+  var act = null, sel = null, hover = null, t0 = 0, run = false;
+  var QS = {
+    why: { l: 'Why is this quote under the floor?', path: [['q', 'cw'], ['cw', 'seg'], ['seg', 'floor'], ['q', 'foam'], ['foam', 'cost'], ['cost', 'erp'], ['q', 'appr']], cap: 'Q-2041 sits 2.6 points under the floor. The 30% floor is inherited from segment Hospitality, Tier B. The cost is a snapshot from the ERP. Each hop is a recorded fact, so the answer comes with its because.' },
+    peers: { l: 'Who are the peers?', path: [['cw', 'clus']].concat(Array.apply(null, Array(23)).map(function (_, k) { return ['c' + k, 'clus']; })), cap: '23 customers with similar buying behaviour form the peer corridor. Clusters come from real purchasing patterns and CRM attributes, not static tiers.' },
+    index: { l: 'What if the index moves?', path: [['idx', 'clause'], ['clause', 'pl'], ['pl', 'foam'], ['pl', 'cw'], ['pl', 'lg'], ['clause', 'lg'], ['clause', 'fp'], ['clause', 'play']].concat([0, 1, 2, 3, 4, 5].map(function (k) { return ['k' + k, 'idx']; })), cap: 'One index move ripples through the contract clauses to the price list versions and the customers they touch. The engine computes every hop, and the playbook is checked on the way.' },
+    call: { l: 'Who should I call?', path: [['sig', 'hn'], ['hn', 'hist'], ['hn', 'clus2']].concat([0, 1, 2, 3, 4].map(function (k) { return ['d' + k, 'clus2']; })), cap: 'Hospital Network East is 26 days quiet against an 11-day rhythm. Its history and its peer cluster show peers have not changed, so this is a real signal worth a call.' }
+  };
+  function nodesOf(path) { var s = {}; path.forEach(function (p) { s[p[0]] = 1; s[p[1]] = 1; }); return s; }
+  function runQ(q, quiet) {
+    var Q = QS[q]; if (!Q) return;
+    var n = nodesOf(Q.path); act = { q: q, edges: {}, nodes: {}, order: Q.path, shown: reduce ? Q.path.length : 0, start: performance.now(), all: n };
+    sel = null; cap.textContent = Q.cap; $$('#kg-q button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.q === q ? 'true' : 'false'); });
+    kick();
+  }
+  kgRun = function (q) { if (QS[q]) runQ(q, true); };
+  function isAct(e) { if (!act) return false; for (var k = 0; k < act.shown; k++) { var p = act.order[k]; if ((p[0] + '|' + p[1] === e.id) || (p[1] + '|' + p[0] === e.id)) return true; } return false; }
+  function nodeAct(n) { if (!act) return false; for (var k = 0; k < act.shown; k++) { if (act.order[k][0] === n.id || act.order[k][1] === n.id) return true; } return false; }
+  function draw(now) {
+    ctx.clearRect(0, 0, W, Hh);
+    var focus = !!act || !!sel;
+    if (act && !reduce) act.shown = Math.min(act.order.length, Math.floor((now - act.start) / 340));
+    var nb = sel ? sel.adj.reduce(function (o, k) { o[k] = 1; return o; }, {}) : null;
+    edges.forEach(function (e) {
+      var on = act ? isAct(e) : (sel && (e.a === sel || e.b === sel));
+      ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y);
+      ctx.strokeStyle = on ? '#5444AC' : (focus ? 'rgba(35,25,74,.07)' : 'rgba(35,25,74,.20)'); ctx.lineWidth = on ? 2.8 : 1; ctx.stroke();
+      if (on && !reduce) { var u = ((now / 900) + (e.a.x * .01)) % 1, px = e.a.x + (e.b.x - e.a.x) * u, py = e.a.y + (e.b.y - e.a.y) * u; ctx.beginPath(); ctx.arc(px, py, 4.2, 0, 7); ctx.fillStyle = '#F6D140'; ctx.fill(); ctx.lineWidth = 1.6; ctx.strokeStyle = '#23194A'; ctx.stroke(); }
+    });
+    nodes.forEach(function (n) {
+      var on = act ? nodeAct(n) : (sel ? (n === sel || nb[n.id]) : false), dim = focus && !on, hv = hover === n;
+      ctx.globalAlpha = dim ? .25 : 1;
+      var r = n.r + (on ? 3 : 0) + (hv ? 2 : 0);
+      if (on) { ctx.beginPath(); ctx.arc(n.x, n.y, r + 6, 0, 7); ctx.fillStyle = 'rgba(246,209,64,.45)'; ctx.fill(); }
+      ctx.beginPath(); ctx.arc(n.x, n.y, r, 0, 7); ctx.fillStyle = TYPES[n.type][1]; ctx.fill();
+      ctx.lineWidth = n.hub ? 2.2 : 1.2; ctx.strokeStyle = '#23194A'; ctx.stroke();
+      if (n.hub && (!focus || on || hv)) { ctx.font = '600 12px Geist, system-ui, sans-serif'; ctx.fillStyle = '#23194A'; ctx.textAlign = 'center'; ctx.lineWidth = 4.5; ctx.strokeStyle = 'rgba(255,255,255,.95)'; ctx.strokeText(n.label, n.x, n.y - r - 7); ctx.fillText(n.label, n.x, n.y - r - 7); }
+      ctx.globalAlpha = 1;
+    });
+  }
+  var raf = 0, visible = false, settle = 0;
+  function loop(now) {
+    raf = 0; if (!visible) return;
+    step(settle > 0 ? 1 : 0.35); settle = Math.max(0, settle - 1);
+    draw(now || performance.now());
+    if (!reduce || act && act.shown < act.order.length || dragging) raf = requestAnimationFrame(loop);
+  }
+  function kick() { settle = 120; if (!raf && visible) raf = requestAnimationFrame(loop); }
+  var dragging = null;
+  function pos(e) { var r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left), y: (e.clientY - r.top) }; }
+  function pick(p) { var best = null, bd = 18; nodes.forEach(function (n) { var d = Math.hypot(n.x - p.x, n.y - p.y) - n.r; if (d < bd) { bd = d; best = n; } }); return best; }
+  cv.addEventListener('pointerdown', function (e) { var p = pos(e), n = pick(p); if (n) { dragging = n; n.drag = true; cv.setPointerCapture(e.pointerId); cv.style.cursor = 'grabbing'; moved = false; kick(); } });
+  var moved = false;
+  cv.addEventListener('pointermove', function (e) {
+    var p = pos(e);
+    if (dragging) { dragging.x = p.x; dragging.y = p.y; moved = true; kick(); return; }
+    var n = pick(p); hover = n; cv.style.cursor = n ? 'grab' : 'default';
+    if (n) { tip.hidden = false; tip.style.left = Math.min(p.x + 14, W - 190) + 'px'; tip.style.top = Math.max(4, p.y - 8) + 'px'; tip.innerHTML = '<b>' + n.label + '</b><span>' + TYPES[n.type][0] + ' · ' + n.adj.length + ' connections</span>'; } else tip.hidden = true;
+    if (reduce) draw(performance.now());
+  });
+  cv.addEventListener('pointerup', function () {
+    if (dragging) { var n = dragging; n.drag = false; dragging = null; cv.style.cursor = 'grab';
+      if (!moved) { act = null; $$('#kg-q button').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); }); sel = (sel === n) ? null : n; cap.textContent = sel ? sel.label + ' is connected to ' + sel.adj.length + ' things: ' + sel.adj.slice(0, 5).map(function (k) { return byId[k].label; }).join(', ') + (sel.adj.length > 5 ? ' and more.' : '.') : 'Drag a node, click one to see its neighbours, or ask a question.'; }
+      kick(); }
+  });
+  cv.addEventListener('pointerleave', function () { hover = null; tip.hidden = true; });
+  var qb = $('#kg-q');
+  Object.keys(QS).forEach(function (k) { var b = el('button', '', QS[k].l); b.type = 'button'; b.dataset.q = k; b.setAttribute('aria-pressed', 'false'); b.addEventListener('click', function () { runQ(k); }); qb.appendChild(b); });
+  var leg = $('#kg-l'); Object.keys(TYPES).forEach(function (k) { if (k === 'quote') return; leg.appendChild(el('span', '', '<i class="kdot" style="background:' + TYPES[k][1] + '"></i>' + TYPES[k][0])); });
+  init(); draw(performance.now());
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible) { if (!raf) raf = requestAnimationFrame(loop); } }, { threshold: 0.1 }).observe(cv);
+  else { visible = true; kick(); }
+  window.addEventListener('resize', function () { size(); nodes.forEach(function (n) { n.x = Math.min(n.x, W - 16); n.y = Math.min(n.y, Hh - 16); }); kick(); draw(performance.now()); });
+})();
+
 /* =========================================================
    5. HOST: CHAT
    ========================================================= */
@@ -798,7 +916,7 @@ async function ask(pid, qtext) {
   var m = say('a', ''); await wait(350);
   await typeText(m, INTRO[pid]);
   var tools = { quote: [['peazy.find_customer', '("Hotel Chain West")'], ['peazy.get_guardrails', '(segment, product)'], ['peazy.price_quote', '(400, 10%, 10%)']], bleed: [['peazy.margin_bridge', '(Q3, Q4)'], ['peazy.explain_driver', '(biggest)']], call: [['peazy.get_signals', '(week)'], ['peazy.rank_by_value', '()']], peer: [['peazy.find_customer', '("Hotel Chain West")'], ['peazy.peer_view', '(cluster)']] }[pid];
-  setUnder(pid); lightBrain(pid === 'quote' ? ['mem', 'eng', 'agt', 'gov'] : ['mem', 'eng', 'agt']);
+  setUnder(pid); lightBrain(pid === 'quote' ? ['mem', 'eng', 'agt', 'gov'] : ['mem', 'eng', 'agt']); kgRun({ quote: 'why', bleed: 'index', call: 'call', peer: 'peers' }[pid]);
   for (var i = 0; i < tools.length; i++) await tool(m, tools[i][0], tools[i][1], 600);
   if (chat.mode === 'tiles') {
     var tile = pid === 'quote' ? quoteTile(m) : pid === 'bleed' ? bleedTile() : pid === 'call' ? callTile(m) : peerTile();
