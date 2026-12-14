@@ -8,7 +8,7 @@
 <meta name="description" content="An interactive tour of what Peazy does: what data moves where, the hard calculations, the agents, and Peazy running as tiles inside Claude or Gemini.">
 <link rel="icon" type="image/svg+xml" href="peazy-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Geist:wght@400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="site.css">
 <link rel="stylesheet" href="in-action.css">
 </head>
@@ -36,7 +36,7 @@
 
 <header>
 <nav aria-label="Main" class="pz-nav">
-<a href="index.html" class="pz-logo"><img src="peazy-mark.svg" alt=""><span class="hand">peazy</span></a>
+<a href="index.html" class="pz-logo"><img src="peazy-mark-reversed.svg" alt=""><span class="hand">peazy</span></a>
 <div class="pz-navlinks" id="pz-navlinks">
 <div class="pz-dd"><button type="button" aria-expanded="false" aria-controls="pz-dd-panel">Platform</button>
 <div class="pz-dd-panel" id="pz-dd-panel">
@@ -61,20 +61,31 @@
 
 <!-- HERO -->
 <section class="ia-hero" id="top">
-<div class="ia-wrap">
-<div>
+<div class="h3d" id="hero3d" aria-hidden="true"></div>
+<div class="h-labels" id="hero-labels"></div>
+<div class="h-grid" aria-hidden="true"></div>
+<div class="ia-wrap hero-wrap">
+<div class="hero-copy">
 <div class="ia-brand"><img src="peazy-mark-reversed.svg" alt="Peazy mark"><span class="hand">peazy</span></div>
-<span class="ia-tag">interactive tour</span>
-<h1>See Peazy <span class="hand" style="color:var(--lemon);font-size:1.12em">at work</span>.</h1>
-<p class="lede"><b style="color:#fff">Peazy is the pricing brain.</b> It holds your prices, does the maths, runs the agents and keeps the audit trail. Claude or Gemini is just the voice. Follow the data, touch the calculations, watch the agents work, then see the brain answer inside the assistant your people already use.</p>
-<div class="ctas"><a class="btn btn-lemon" href="#map">Start with the map</a><a class="btn btn-ghost" href="#host">Jump to Claude and Gemini</a></div>
+<span class="ia-tag"><i class="live"></i>live · the pricing brain</span>
+<h1>Meet the brain behind <span class="grad">every price</span>.</h1>
+<p class="lede">Peazy holds your prices, does the maths, runs the agents and keeps the audit trail. Claude or Gemini is just the voice. Watch the data flow in, the answers flow out, and tap any region of the brain.</p>
+<div class="lobe-chips" role="group" aria-label="Brain regions">
+<button type="button" data-region="0"><i style="background:#5EE6C3"></i>Memory</button>
+<button type="button" data-region="1"><i style="background:#F6D140"></i>Hard maths</button>
+<button type="button" data-region="2"><i style="background:#9BCB4E"></i>Agents</button>
+<button type="button" data-region="3"><i style="background:#8B7CF6"></i>Guardrails</button>
+</div>
+<div class="lobe-panel" id="lobe-panel" aria-live="polite"></div>
+<div class="ctas"><a class="btn btn-lemon" href="#map">Start the tour</a><a class="btn btn-ghost" href="#host">See it in Claude and Gemini</a></div>
+</div>
 </div>
 <div class="ia-feed" aria-live="off">
-<div class="ia-feed-h"><i></i>Happening in a Peazy workspace right now</div>
-<div id="ia-feed-list" style="display:flex;flex-direction:column;gap:12px"></div>
-<p class="ia-note">Simulated events on illustrative data.</p>
+<div class="ia-feed-h"><i></i>Live in a Peazy workspace</div>
+<div id="ia-feed-list"></div>
 </div>
-</div>
+<div class="h-stats" aria-hidden="true"><span><b>0</b> prices improvised by AI</span><span><b>100%</b> of answers with a because</span><span><b>+2–5 pts</b> margin</span></div>
+<a class="h-scroll" href="#map" aria-label="Scroll to the tour"><i></i></a>
 </section>
 
 <nav class="ia-chapters" aria-label="Chapters"><ul>
@@ -174,7 +185,7 @@
 <div class="br-row br-if"><span class="br-lab">The voice <small>any MCP assistant</small></span>
 <span class="br-chip" data-bh="claude">Claude</span><span class="br-chip" data-bh="gemini">Gemini</span><span class="br-chip" data-bh="other">Other assistants</span><span class="br-chip" data-bh="voice">Voice</span></div>
 <div class="br-mcp" aria-hidden="true"><span>ask ↓</span><i></i><span>↑ answer as a tile</span></div>
-<div class="br-core"><div class="br-title"><img src="peazy-mark.svg" alt="Peazy"><span><b class="hand">peazy <span class="hl">the brain</span></b><small>The assistant holds no pricing knowledge of its own. Everything it says about price comes from here, with the reasons.</small></span></div>
+<div class="br-core"><div class="br-title"><img src="peazy-mark-reversed.svg" alt="Peazy"><span><b class="hand">peazy <span class="hl">the brain</span></b><small>The assistant holds no pricing knowledge of its own. Everything it says about price comes from here, with the reasons.</small></span></div>
 <div class="br-lobes">
 <div class="lobe" data-l="mem"><span class="ic"><svg class="icon"><use href="#i-db"/></svg></span><b>Memory</b><small>One governed source of price, cost, customer and contract data. Nothing is overwritten, so it can say what was true on any date.</small></div>
 <div class="lobe" data-l="eng"><span class="ic"><svg class="icon"><use href="#i-trend"/></svg></span><b>Hard maths</b><small>Waterfalls, floors, indexation, margin bridges. Deterministic and auditable. A model never improvises a price.</small></div>
@@ -183,8 +194,8 @@
 </div>
 <div class="kg"><div class="kg-h"><b class="hand">its memory is a graph</b><span>Customers, products, contracts, segments, rules and quotes are all connected. That is why every answer can show its path.</span></div>
 <div class="kg-q seg" id="kg-q" role="group" aria-label="Ask the graph"></div>
-<div class="kg-stage"><canvas id="kg-cv" role="img" aria-label="Knowledge graph of prices, customers, contracts and rules. Drag nodes to explore."></canvas><div class="kg-tip" id="kg-tip" hidden></div></div>
-<div class="kg-cap" id="kg-cap">Drag a node, click one to see its neighbours, or ask a question.</div>
+<div class="kg-stage" id="kg3d" role="img" aria-label="3D knowledge graph of prices, customers, contracts and rules. Drag to rotate."><div class="kg-labels" id="kg-labels"></div><div class="kg-tip" id="kg-tip" hidden></div></div>
+<div class="kg-cap" id="kg-cap">Drag to rotate the brain’s memory, click a node to see its neighbours, or ask a question.</div>
 <div class="legend kg-l" id="kg-l"></div></div>
 </div>
 <div class="br-mcp" aria-hidden="true"><span>reads ↓</span><i></i><span>↑ signed prices</span></div>
@@ -220,7 +231,7 @@
 <div class="tg"><span>Value (add-on)<small>Price on what the offer is worth. Up to +4 pt</small></span><label class="sw"><input type="checkbox" data-mod="va"><i></i></label></div>
 </div>
 <div class="imp-out">
-<div class="imp-big"><div><div class="bigstat" id="im-pct">+30–60%</div><div style="font-size:16px;font-weight:600;color:var(--ink);margin-top:6px">more EBITDA, same volume and costs</div></div><div><div class="bigstat" style="font-size:clamp(32px,3.6vw,48px)" id="im-eur">€1.5–3.0M</div><div style="font-size:16px;font-weight:600;color:var(--ink);margin-top:6px">extra EBITDA per year</div></div></div>
+<div class="imp-big"><div><div class="bigstat" id="im-pct">+30–60%</div><div style="font-size:15px;font-weight:500;color:var(--mu);margin-top:8px">more EBITDA, same volume and costs</div></div><div><div class="bigstat" style="font-size:clamp(32px,3.6vw,48px)" id="im-eur">€1.5–3.0M</div><div style="font-size:15px;font-weight:500;color:var(--mu);margin-top:8px">extra EBITDA per year</div></div></div>
 <div><div class="ia-note" id="im-base" style="margin-bottom:6px;font-weight:600"></div><div class="imp-bar" id="im-bar" aria-hidden="true"></div></div>
 <div class="imp-cards" id="im-cards"></div>
 <div class="tl" aria-label="Typical path"><div><i>week 1</i><b>Quick Scan</b>Your own value case from your invoice data</div><div><i>weeks</i><b>Insights live</b>Signals and bridge on invoice data</div><div><i>next</i><b>Price management</b>Lists follow costs and contracts</div><div><i>then</i><b>Quote</b>Guardrails and approvals for sales</div><div><i>when ready</i><b>Value</b>Price and sell on value</div></div>
@@ -242,5 +253,6 @@
 </footer>
 <script src="site.js"></script>
 <script src="in-action.js"></script>
+<script type="module" src="in-action-3d.js"></script>
 </body>
 </html>
