@@ -146,9 +146,9 @@ var NODES = [
   { id: 'crm', col: 'src', ic: 'people', t: 'CRM (read only)', s: 'Account attributes and deal context', tags: ['d'], ph: 'road', phl: 'Phase 3',
     what: 'Peazy reads account attributes and deal context to cluster customers and to judge a discount request. It never becomes a CRM.',
     inn: ['Industry, size, account tier', 'Deal stage, competitor presence, history'], out: ['Behavioural customer clusters', 'Context in the approval briefing'], impact: 'Sales and pricing look at the same customer.' },
-  { id: 'mkt', col: 'src', ic: 'trend', t: 'Market and index data', s: 'Raw material and energy indices', tags: ['d'], ph: 'road', phl: 'Phase 2',
-    what: 'Indexation clauses need live index values. They come from a market data provider and are recorded with their time of arrival.',
-    inn: ['Index values and spot prices'], out: ['Triggers for contract indexation'], impact: 'Cost increases reach prices on time, not six months later.' },
+  { id: 'mkt', col: 'src', ic: 'trend', t: 'Market and index data', s: 'Indices, spot and competitor prices', tags: ['d'], ph: 'road', phl: 'Phase 2',
+    what: 'Indexation clauses need live index values, and good price points need to know the market. Index values, spot prices and competitor price points come in as data and are recorded with their time of arrival.',
+    inn: ['Index values and spot prices', 'Competitor and market price points'], out: ['Triggers for contract indexation', 'Market context for price corridors'], impact: 'Cost increases reach prices on time, and price points stay in line with the market.' },
   { id: 'voice', col: 'src', ic: 'chat', t: 'Rep calls and voice', s: 'Debriefs, ambient call capture', tags: ['d', 'a'], ph: 'road', phl: 'Phase 6',
     what: 'A rep can talk instead of typing. Speech turns into a draft quote that goes through the same guardrails as any other quote.',
     inn: ['Spoken debrief or live call audio'], out: ['A draft quote, prepared and not sent'], agent: ['Extract customer, product, quantity and discount', 'Escalate anything outside thresholds'], impact: 'Removes the last typing step for reps on the road.', demo: { t: 'agent', id: 'voice', l: 'Run voice quoting' } },
@@ -177,36 +177,52 @@ var NODES = [
     inn: ['Value drivers per product', 'Customer and deal context'], out: ['Value-based prices', 'A value story for the rep'],
     calc: ['Multipliers tied to product attributes', 'Value letters'], agent: ['AI-guided setup of the value model', 'Sales coach for value selling'], impact: 'Up to +4 pt of price on top.', demo: { t: 'calc', id: 'rules', l: 'See value letters' } },
   { id: 'agents', col: 'core', cls: 'agentlayer', ic: 'bolt', t: 'Agent layer', s: 'Specialised agents on one shared substrate', tags: ['a'], ph: 'live',
-    what: 'Contract extraction, onboarding, approval briefings, signals and voice are different agents doing different jobs. They all reason over the same price, customer and quote graph, and all follow one rule: prepare, do not auto-send.',
-    inn: ['Governed data from the core'], out: ['Proposals with provenance', 'Entries in the audit log, including why'],
-    agent: ['Every output says because: which customers, which clause, which deals', 'Every approval and rejection is a learning signal'], impact: 'AI that is trusted because it can show its work.', demo: { t: 'agent', id: 'approval', l: 'Watch an agent work' } },
+    what: 'A crew of specialised agents works on the same price, customer, contract and quote graph. They read what people used to retype, spot what people used to miss and prepare what people used to write. They touch every step from source file to signed price, and all follow one rule: prepare, a person decides.',
+    inn: ['Contract PDFs and messy price files', 'Rep calls and debriefs', 'Signals and breaches from the modules', 'Deal context from the CRM'], out: ['Price recommendations with the reason', 'Next best actions per account', 'Approval briefings', 'Price letters and customer communication', 'Answers with provenance in Claude and Gemini', 'Entries in the audit log, including why'],
+    agent: ['Onboarding: map messy files into the price hierarchy', 'Contracts: extract clauses, check them against the playbook', 'Indexation: prepare new versions when an index moves', 'Price coach: propose price points that are out of line', 'Approvals: write the briefing, suggest a counter', 'Signals: rank who needs attention and why', 'Voice: turn a debrief into a draft quote', 'Every approval and rejection is a learning signal'],
+    impact: 'Every step between source data and signed price gets faster, and nothing slips through.', demo: { t: 'agent', id: 'approval', l: 'Watch an agent work' }, demo2: { t: 'agent', id: 'contract', l: 'Run clause extraction' } },
 
+  { id: 'prices', col: 'out', ic: 'trend', t: 'Optimised price points', s: 'List, target and floor per segment, product and customer', tags: ['c', 'a'], ph: 'live',
+    what: 'This is what it is all for. Peazy shows where each price should sit: against peers, against cost, against the market and against value. Prices that are out of line are flagged with the reason and a proposed new point. Then the same governed price flows to every list, quote and contract.',
+    inn: ['Peer corridors and price realisation from Insights', 'Cost, index and market moves', 'Value drivers per product'], out: ['Recommended list, target and floor prices', 'Simulated effect before anything goes live', 'New price list versions, ready to approve'],
+    calc: ['Peer corridors per segment and product', 'Cost-plus, market or value logic per product family', 'Simulation of volume and margin effect'], agent: ['Price coach proposes corrections with the reason'],
+    impact: 'The right price point, then executed correctly everywhere it is used.', demo: { t: 'calc', id: 'pvm', l: 'See what price did to margin' } },
   { id: 'erpout', col: 'out', ic: 'db', t: 'ERP push', s: 'Signed quote and price list versions', tags: ['d'], ph: 'live',
     what: 'The final signed price goes back to the system of execution. Order handling, invoicing and revenue recognition stay in the ERP.',
     inn: ['Signed quotes', 'Approved price list versions'], out: ['Prices in your ERP, translated by one adapter'], impact: 'No double entry between pricing and ERP.' },
-  { id: 'sign', col: 'out', ic: 'badge', t: 'E-signature', s: 'DocuSign or a signed PDF upload', tags: ['d'], ph: 'live',
-    what: 'Two paths lead to the same signed state: an e-signature webhook, or an uploaded signed PDF. Signed means locked. Only an admin can unlock, and it is logged.',
-    inn: ['Quotes ready to sign'], out: ['Signed state and audit record'], impact: 'A signed quote is a locked, auditable fact.' },
-  { id: 'actions', col: 'out', ic: 'eye', t: 'Weekly action list', s: 'Signal, what is at stake, next action, owner', tags: ['a'], ph: 'live',
-    what: 'Each account manager gets a short weekly list, ranked by what is at stake. No dashboards to dig through. A signal can become a call, a price change or a new quote.',
-    inn: ['Signals from Insights'], out: ['Ranked actions with owners'], impact: 'Know which customer to call before the quarter is lost.' },
+  { id: 'docs', col: 'out', ic: 'link', t: 'Branded price lists', s: 'Customer-facing documents', tags: ['d'], ph: 'road', phl: 'Phase 4',
+    what: 'Customer-facing price list documents generated from the same governed data, so what the customer sees is what the ERP will invoice.',
+    inn: ['Approved price list versions', 'Value letters'], out: ['Branded price list documents', 'Price increase letters, drafted per customer'], agent: ['Draft the customer letter that explains a price change'], impact: 'No more copy-paste price sheets, and price increases explained well.' },
+  { id: 'actions', col: 'out', ic: 'eye', t: 'Next best actions', s: 'Price fixes, offers, renewals, calls, ranked by value', tags: ['a'], ph: 'live',
+    what: 'Pricing managers and account managers each get a short list, ranked by what is at stake. No dashboards to dig through. An action can be a price correction, a renewal to prepare, a cross-sell offer, a discount to pull back or a customer to call.',
+    inn: ['Signals and price gaps from Insights', 'Recommendations from the agents'], out: ['Ranked actions with owner, value at stake and the reason'], impact: 'Every week the team works on the moves that are worth the most.' },
   { id: 'worklist', col: 'out', ic: 'alert', t: 'Approval worklist', s: 'Exceptions only, with a briefing', tags: ['a'], ph: 'live',
     what: 'Approvers see a prioritised list instead of notifications, each item with customer, segment, requested price against the band and a plain-language briefing.',
     inn: ['Breaches from Quote'], out: ['Approve, counter or reject, with a reason'], impact: 'Approvals by exception, without the ping-pong.' },
+  { id: 'sign', col: 'out', ic: 'badge', t: 'E-signature', s: 'DocuSign or a signed PDF upload', tags: ['d'], ph: 'live',
+    what: 'Two paths lead to the same signed state: an e-signature webhook, or an uploaded signed PDF. Signed means locked. Only an admin can unlock, and it is logged.',
+    inn: ['Quotes ready to sign'], out: ['Signed state and audit record'], impact: 'A signed quote is a locked, auditable fact.' },
   { id: 'assist', col: 'out', ic: 'chat', t: 'Claude and Gemini tiles', s: 'Ask, quote and approve without leaving the chat', tags: ['a'], ph: 'live',
     what: 'Peazy connects to the assistant your company already runs, over MCP. People ask in text or by voice and answers arrive as tiles. Prices still come from Peazy\'s rules.',
     inn: ['Questions from people'], out: ['Tiles: quote, bridge, signals, peer view'], impact: 'Adoption: reps use Peazy because it is where they already work.', demo: { t: 'host', l: 'Open the live demo' } },
-  { id: 'docs', col: 'out', ic: 'link', t: 'Branded price lists', s: 'Customer-facing documents', tags: ['d'], ph: 'road', phl: 'Phase 4',
-    what: 'Customer-facing price list documents generated from the same governed data, so what the customer sees is what the ERP will invoice.',
-    inn: ['Approved price list versions'], out: ['Branded price list documents'], impact: 'No more copy-paste price sheets.' }
+  { id: 'reports', col: 'out', ic: 'bars', t: 'Leadership view', s: 'Margin bridge, price realisation, impact tracked', tags: ['c'], ph: 'live',
+    what: 'Leadership sees what price did to margin, month by month, and which actions delivered it. Price, volume, mix and cost are split out, so the effect of pricing is measured, not claimed.',
+    inn: ['Margin bridge and price realisation', 'Approved actions and their outcome'], out: ['Monthly margin bridge', 'Price realisation against target', 'Impact of every action'], calc: ['PVM bridge: price, volume, mix, cost'], impact: 'Every point of price is measured, not claimed.', demo: { t: 'calc', id: 'pvm', l: 'Open the margin bridge' } }
 ];
 var EDGES = [
-  ['erp', 'core', 'costs, price lists', 'd'], ['files', 'pm', 'clauses, mappings', 'a'], ['inv', 'insights', 'invoice lines', 'd'],
-  ['erp', 'insights', 'sales actuals', 'd'], ['crm', 'insights', 'account attributes', 'd'], ['crm', 'quote', 'deal context', 'd'],
-  ['mkt', 'pm', 'index values', 'd'], ['voice', 'quote', 'rep debrief', 'a'],
-  ['insights', 'actions', 'signals', 'a'], ['pm', 'erpout', 'price list versions', 'c'], ['quote', 'sign', 'quote to sign', 'd'],
-  ['quote', 'erpout', 'signed quote', 'd'], ['quote', 'worklist', 'breach + briefing', 'a'], ['insights', 'assist', 'bridge, signals', 'a'],
-  ['agents', 'assist', 'answers with provenance', 'a'], ['value', 'assist', 'value story', 'a'], ['pm', 'docs', 'approved versions', 'd']
+  ['erp', 'core', 'costs, price lists', 'd'], ['erp', 'insights', 'sales actuals', 'd'],
+  ['files', 'pm', 'clauses, mappings', 'a'], ['files', 'agents', 'PDFs and sheets to read', 'a'],
+  ['inv', 'insights', 'invoice lines', 'd'], ['inv', 'core', 'realised prices', 'd'],
+  ['crm', 'insights', 'account attributes', 'd'], ['crm', 'quote', 'deal context', 'd'], ['crm', 'value', 'value drivers', 'd'],
+  ['mkt', 'pm', 'index values', 'd'], ['mkt', 'insights', 'market price points', 'd'],
+  ['voice', 'quote', 'rep debrief', 'a'], ['voice', 'agents', 'speech to draft', 'a'],
+  ['insights', 'prices', 'price gaps, corridors', 'c'], ['pm', 'prices', 'new price points', 'c'], ['value', 'prices', 'value-based prices', 'c'],
+  ['pm', 'erpout', 'price list versions', 'c'], ['quote', 'erpout', 'signed quote', 'd'], ['pm', 'docs', 'approved versions', 'd'], ['value', 'docs', 'value letters', 'c'],
+  ['insights', 'actions', 'signals', 'a'], ['quote', 'worklist', 'breach + briefing', 'a'], ['quote', 'sign', 'quote to sign', 'd'],
+  ['insights', 'assist', 'bridge, signals', 'a'], ['quote', 'assist', 'quote tiles', 'a'], ['value', 'assist', 'value story', 'a'],
+  ['insights', 'reports', 'margin bridge', 'c'], ['core', 'reports', 'price realisation', 'c'],
+  ['agents', 'prices', 'proposed corrections', 'a'], ['agents', 'docs', 'price letters', 'a'], ['agents', 'actions', 'why + next step', 'a'],
+  ['agents', 'worklist', 'approval briefings', 'a'], ['agents', 'assist', 'answers with provenance', 'a'], ['agents', 'reports', 'weekly narrative', 'a']
 ].map(function (e) { return { id: e[0] + '-' + e[1], a: e[0], b: e[1], label: e[2], kind: e[3] }; });
 var NODE = {}; NODES.forEach(function (n) { NODE[n.id] = n; });
 
@@ -217,11 +233,18 @@ var SCEN = [
     { n: ['pm', 'core'], e: [], c: 'The indexation engine checks every contract clause: 214 evaluated, 138 triggered, caps applied. Hard calculation, no AI guesswork.', i: 'Hard calc' },
     { n: ['core', 'pm'], e: [], c: 'New price list versions are written. The old ones stay, bitemporal. Contracts set to auto-apply go ahead, the rest wait as proposals.', i: 'Nothing overwritten' },
     { n: ['pm', 'erpout'], e: ['pm-erpout'], c: 'Approved versions are pushed to the ERP through the adapter.', i: '≈ 1 pt of price' }] },
+  { id: 'optimise', t: 'Prices get optimised', steps: [
+    { n: ['inv', 'erp', 'mkt', 'insights'], e: ['inv-insights', 'erp-insights', 'mkt-insights'], c: 'Invoice lines, sales actuals and market price points flow into Insights.', i: 'Data' },
+    { n: ['insights'], e: [], c: 'Price realisation and peer corridors are calculated per segment and product. 312 price points sit outside their corridor.', i: 'Hard calc' },
+    { n: ['insights', 'agents', 'prices'], e: ['insights-prices', 'agents-prices'], c: 'An agent proposes a new point for each, with the reason: which peers, which cost, which market move.', i: 'Agent' },
+    { n: ['pm', 'value', 'prices'], e: ['pm-prices', 'value-prices'], c: 'Price management simulates the effect and applies your rules and value logic. A pricing manager approves.', i: 'Human decides' },
+    { n: ['pm', 'erpout', 'docs', 'agents'], e: ['pm-erpout', 'pm-docs', 'agents-docs'], c: 'New versions go to the ERP. Price lists and customer letters are drafted from the same data.', i: 'Executed correctly' },
+    { n: ['insights', 'reports', 'actions'], e: ['insights-reports', 'insights-actions'], c: 'The margin bridge tracks what the change delivered, and the team gets the follow-up actions.', i: 'Measured, not claimed' }] },
   { id: 'quote', t: 'A rep builds a quote', steps: [
     { n: ['crm', 'quote'], e: ['crm-quote'], c: 'Deal context flows in from the CRM: renewal, competitor present.', i: 'Data' },
     { n: ['core', 'quote'], e: [], c: 'The core returns the guardrails for this customer and product, and why: inherited from region, last changed in March.', i: 'Traceable' },
     { n: ['quote'], e: [], c: 'The waterfall runs: list, discounts, invoice price, margin. 2.6 points under the floor.', i: 'Hard calc' },
-    { n: ['quote', 'worklist', 'agents'], e: ['quote-worklist'], c: 'Only because it breaches, the quote enters the approval worklist. An agent adds a briefing: history, deal context, similar customers.', i: 'Agent' },
+    { n: ['quote', 'worklist', 'agents'], e: ['quote-worklist', 'agents-worklist'], c: 'Only because it breaches, the quote enters the approval worklist. An agent adds a briefing: history, deal context, similar customers.', i: 'Agent' },
     { n: ['quote', 'sign'], e: ['quote-sign'], c: 'Approved, sent, signed. Two paths lead to one locked state.', i: 'Locked + logged' },
     { n: ['quote', 'erpout'], e: ['quote-erpout'], c: 'The signed quote lands in the ERP. The price you agreed is the price that is invoiced.', i: 'Discounts under control' }] },
   { id: 'quiet', t: 'A customer goes quiet', steps: [
@@ -229,10 +252,10 @@ var SCEN = [
     { n: ['insights', 'crm'], e: ['crm-insights'], c: 'Account attributes place the customer in a behavioural cluster of similar buyers.', i: 'Data' },
     { n: ['insights'], e: [], c: 'The rhythm is compared with the customer\'s own normal: usually every 11 days, now 26 days quiet.', i: 'Hard calc' },
     { n: ['insights', 'agents'], e: [], c: 'An agent ranks the signal by what is at stake and writes the why and a suggested action.', i: 'Agent' },
-    { n: ['insights', 'actions', 'assist'], e: ['insights-actions', 'insights-assist'], c: 'It lands on the account manager\'s weekly list, and can be asked about in Claude or Gemini.', i: 'Act before the quarter is lost' }] },
+    { n: ['insights', 'agents', 'actions', 'assist'], e: ['insights-actions', 'agents-actions', 'agents-assist'], c: 'It lands on the account manager\'s list of next best actions, and can be asked about in Claude or Gemini.', i: 'Act before the quarter is lost' }] },
   { id: 'contract', t: 'A contract arrives', steps: [
     { n: ['files'], e: [], c: 'A contract PDF is uploaded. No retyping.', i: '' },
-    { n: ['files', 'agents', 'pm'], e: ['files-pm'], c: 'An agent extracts the indexation clause: formula, index, cadence, trigger. Each field points to its source page.', i: 'Agent' },
+    { n: ['files', 'agents', 'pm'], e: ['files-agents', 'files-pm'], c: 'An agent extracts the indexation clause: formula, index, cadence, trigger. Each field points to its source page.', i: 'Agent' },
     { n: ['agents', 'pm'], e: [], c: 'It compares the terms with your playbook and flags: this cadence is looser than your standard.', i: 'Agent' },
     { n: ['pm', 'core'], e: [], c: 'A person confirms. Only then is the clause live as structured data in the core, with an audit entry.', i: 'Human decides' },
     { n: ['core', 'pm', 'mkt'], e: ['mkt-pm'], c: 'From now on the clause is watched against the index automatically.', i: 'Margin leaks caught early' }] }
@@ -284,7 +307,11 @@ function drawEdges() {
     var len = Math.hypot(x2 - x1, y2 - y1), dur = Math.max(2.2, len / 120);
     var html = '<path d="' + d + '"/>';
     if (!reduce) for (var k = 0; k < 2; k++) html += '<circle r="3.6"><animateMotion dur="' + dur.toFixed(2) + 's" begin="-' + ((idx * 0.7 + k * dur / 2) % dur).toFixed(2) + 's" repeatCount="indefinite" path="' + d + '"/></circle>';
-    html += '<text x="' + ((x1 + x2) / 2) + '" y="' + ((y1 + y2) / 2 - 7) + '" text-anchor="middle">' + e.label + '</text>';
+    /* label sits where the lines have fanned apart: near the output column, or near the source column */
+    var t = NODE[e.b].col === 'out' ? 0.67 : NODE[e.a].col === 'src' ? 0.28 : 0.5, u = 1 - t;
+    var lx = u * u * u * x1 + 3 * u * u * t * (x1 + dx) + 3 * u * t * t * (x2 - dx) + t * t * t * x2;
+    var ly = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
+    html += '<text x="' + lx.toFixed(1) + '" y="' + (ly - 7).toFixed(1) + '" text-anchor="middle">' + e.label + '</text>';
     g.innerHTML = html; svg.appendChild(g);
   });
   refreshMap();
