@@ -550,3 +550,13 @@ body.ia [hidden]{display:none!important}
  .imp-bar{height:58px}
  .imp-bar div{white-space:normal;text-align:center;line-height:1.2;font-size:10.5px;padding:0 6px}
 }
+
+/* phones: no live blur under the sticky bars (iOS Safari repaints it on every scroll step and the bars shake) */
+@media (max-width:900px){
+ body.ia header,.ia-chapters{-webkit-backdrop-filter:none;backdrop-filter:none;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform}
+ body.ia header{background:#0B0820}
+ .ia-chapters{background:#0D0A26;top:calc(var(--hh) - 1px)}
+ body.ia::before{position:absolute;height:100%}
+ .ia-chapters a.on{box-shadow:none}
+ .map,.ia-cap,.detail,.cpanel,.console,.auditp,.autobar,.under,.imp-ctl,.kg,.br-core,.br-row,.tl div,.mnode,.lobe-panel,.ia-ev,.h-lbl.reg{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
