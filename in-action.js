@@ -14,7 +14,8 @@ function wait(ms) { return new Promise(function (r) { setTimeout(r, reduce ? Mat
 var MARK = 'peazy-mark.svg';
 
 /* header offset for sticky chapter nav */
-function setHH() { var h = $('header'); if (h) document.documentElement.style.setProperty('--hh', h.offsetHeight + 'px'); }
+var lastHH = 0;
+function setHH() { var h = $('header'); if (!h) return; var v = Math.round(h.getBoundingClientRect().height); if (v !== lastHH) { lastHH = v; document.documentElement.style.setProperty('--hh', v + 'px'); } }
 setHH(); window.addEventListener('resize', setHH);
 
 /* chapter scroll spy */
@@ -23,7 +24,14 @@ setHH(); window.addEventListener('resize', setHH);
   links.forEach(function (a) { map[a.getAttribute('data-ch')] = a; });
   if (!('IntersectionObserver' in window)) return;
   var io = new IntersectionObserver(function (es) {
-    es.forEach(function (e) { if (e.isIntersecting) { links.forEach(function (a) { a.classList.remove('on'); }); map[e.target.id] && map[e.target.id].classList.add('on'); } });
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove('on'); });
+      var a = map[e.target.id]; if (!a) return;
+      a.classList.add('on');
+      /* keep the active chapter visible in the bar on phones, without moving the page */
+      var ul = a.closest('ul'); if (ul && ul.scrollWidth > ul.clientWidth) ul.scrollTo({ left: Math.max(0, a.parentNode.offsetLeft - 16), behavior: reduce ? 'auto' : 'smooth' });
+    });
   }, { rootMargin: '-35% 0px -60% 0px' });
   Object.keys(map).forEach(function (id) { var s = document.getElementById(id); s && io.observe(s); });
 })();
