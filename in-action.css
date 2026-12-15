@@ -342,7 +342,7 @@ body.ia .lobe.on .ic{background:var(--neo-y);border-color:var(--neo-y);color:var
 .kg-cap{margin-top:12px;font-size:14.5px;line-height:1.55;color:var(--tx);min-height:46px;padding-left:12px;border-left:2px solid var(--neo-y)}
 .kg-l{margin-top:10px;color:var(--mu);font-size:12px}
 .kdot{width:9px;height:9px;border-radius:50%;display:inline-block}
-@media (max-width:640px){.kg-stage{height:400px}.kg-lbl{font-size:9.5px}}
+@media (max-width:640px){.kg-stage{height:460px}.kg-lbl{font-size:9.5px}}
 
 /* ================= HOST: chat stays a real light app, floating in the night ================= */
 .host{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,.8fr);gap:24px;align-items:start}
@@ -486,3 +486,67 @@ body.ia footer{background:#070516;border-top:1px solid rgba(190,180,255,.12)}
 main section[id]{scroll-margin-top:calc(var(--hh) + 52px)}
 #under{display:flex;flex-direction:column;gap:16px}
 body.ia [hidden]{display:none!important}
+
+/* ================= PHONE ================= */
+.kg-lbl{opacity:0}
+.detail{scroll-margin-top:calc(var(--hh) + 64px)}
+@media (max-width:900px){
+ /* one-line scrolling button rows instead of stacks */
+ #lens,#scn,.kg-q,.tabs,#hosts,#rmode{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;max-width:100%;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:28px;box-sizing:border-box}
+ #lens::-webkit-scrollbar,#scn::-webkit-scrollbar,.kg-q::-webkit-scrollbar,.tabs::-webkit-scrollbar{display:none}
+ #lens button,#scn button,.kg-q button,.tabs button,#hosts button,#rmode button{flex:none;white-space:nowrap}
+ .ia-tools{flex-direction:column;align-items:stretch;gap:14px}
+ .ia-tools .grp{min-width:0}
+ .tabs{width:100%}
+ /* map: compact two-up tiles with a flow between the three groups */
+ .map{gap:0;padding:14px}
+ .map-col{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ .map-col>h4{grid-column:1/-1;margin:2px 0 2px}
+ .map-col+.map-col::before{content:"";grid-column:1/-1;justify-self:center;width:2px;height:30px;margin:6px 0 2px;background:repeating-linear-gradient(var(--neo-y) 0 5px,transparent 5px 10px);background-size:2px 20px;animation:flow 1s linear infinite;filter:drop-shadow(0 0 4px var(--neo-y))}
+ .mnode{flex-direction:column;align-items:flex-start;gap:8px;padding:11px 11px 12px;border-radius:12px}
+ .mnode .ic{width:30px;height:30px}
+ .mnode .ic .icon{width:15px;height:15px}
+ .mnode b{font-size:13.5px}
+ .mnode small{display:none}
+ .mnode.core{grid-column:1/-1;flex-direction:row;align-items:center;padding:14px}
+ .mnode.core small{display:block}
+ .mnode.agentlayer{grid-column:1/-1;flex-direction:row;align-items:center}
+ .mnode.agentlayer small{display:block}
+ .mnode:hover{transform:none}
+ .mnode.lit{transform:none}
+ /* hero */
+ .h-lbl.reg{display:none}
+}
+@media (max-width:640px){
+ .ia-brand{display:none}
+ .ia-hero h1{font-size:clamp(38px,11vw,46px)}
+ .ia-hero .lede{font-size:16px}
+ .lobe-panel{min-height:0}
+ .lobe-panel .lp-hint{height:auto}
+ .h-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;text-align:center;padding:14px 12px;font-size:9.5px;letter-spacing:.06em;line-height:1.35}
+ .h-stats b{display:block;margin:0 0 3px;font-size:15px}
+ /* readable charts on a small screen (sizes are in chart units) */
+ .wf .val{font-size:17px;letter-spacing:-.04em}
+ .wf .lbl{font-size:16px}
+ .wf text.fl{font-size:17px}
+ .ia-cap{padding:12px}
+ .ia-cap p{font-size:14.5px;flex-basis:100%}
+ .ia-cap .ctl{margin-left:auto}
+ .detail{padding:20px 18px}
+ /* agents */
+ .auditp{min-height:0}
+ .console{min-height:0}
+ /* brain card */
+ .br-core{padding:18px}
+ .br-title{align-items:flex-start}
+ .br-title img{height:52px}
+ .br-title .hand{font-size:34px}
+ .lobe{display:grid;grid-template-columns:34px 1fr;gap:3px 12px;padding:13px}
+ .lobe .ic{grid-row:span 2;width:34px;height:34px}
+ .lobe .ic .icon{width:17px;height:17px}
+ .kg{padding:12px}
+ .chat{height:600px}
+ /* impact bar: let labels wrap instead of being cut */
+ .imp-bar{height:58px}
+ .imp-bar div{white-space:normal;text-align:center;line-height:1.2;font-size:10.5px;padding:0 6px}
+}

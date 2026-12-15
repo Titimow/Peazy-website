@@ -227,7 +227,7 @@ function hero() {
     wide = W / H > 1.15;
     const halfH = 10 * Math.tan(THREE.MathUtils.degToRad(21)), halfW = halfH * camera.aspect;
     root.position.x = wide ? halfW * 0.3 : 0; root.position.y = wide ? 0.15 : 0;
-    root.scale.setScalar(wide ? 1 : Math.min(0.82, halfW / 3.6));
+    root.scale.setScalar(wide ? 1 : Math.min(1.15, halfW / 2.05));
     kick();
   }
   new ResizeObserver(layout).observe(host);
@@ -434,7 +434,7 @@ function kg() {
   });
   cv.addEventListener('pointerleave', () => { tip.hidden = true; });
 
-  function layout() { W = host.clientWidth || 1; Hh = host.clientHeight || 1; renderer.setSize(W, Hh, false); camera.aspect = W / Hh; camera.updateProjectionMatrix(); [nm, pm].forEach(m => { m.uniforms.uPix.value = pr * Hh / 900 * 10; }); kick(); }
+  function layout() { W = host.clientWidth || 1; Hh = host.clientHeight || 1; renderer.setSize(W, Hh, false); camera.aspect = W / Hh; camera.position.z = Math.max(9.6, 4.7 / (Math.tan(THREE.MathUtils.degToRad(22.5)) * camera.aspect)); camera.updateProjectionMatrix(); [nm, pm].forEach(m => { m.uniforms.uPix.value = pr * Hh / 900 * 10; }); kick(); }
   new ResizeObserver(layout).observe(host);
   if ('IntersectionObserver' in window) new IntersectionObserver(es => { running = es[0].isIntersecting; if (running) kick(); }).observe(host); else running = true;
 

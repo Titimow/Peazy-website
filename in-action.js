@@ -270,7 +270,7 @@ function buildMap() {
     b.type = 'button'; b.dataset.id = n.id;
     var dots = n.tags.map(function (t) { return '<i class="' + t + '"></i>'; }).join('');
     b.innerHTML = '<span class="ic">' + icon(n.ic) + '</span><span><b>' + n.t + '</b><small>' + n.s + '</small></span><span class="dots" aria-hidden="true">' + dots + '</span>';
-    b.addEventListener('click', function () { stopScn(); mapState.sel = n.id; refreshMap(); detail(); });
+    b.addEventListener('click', function () { stopScn(); mapState.sel = n.id; refreshMap(); detail(); if (window.innerWidth <= 900) $('#detail').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); });
     $('#col-' + (n.col === 'core' ? 'core' : n.col)).appendChild(b);
   });
   var sc = $('#scn');
