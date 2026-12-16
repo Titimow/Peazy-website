@@ -559,8 +559,3 @@ body.ia [hidden]{display:none!important}
  .ia-chapters a.on{box-shadow:none}
  .map,.ia-cap,.detail,.cpanel,.console,.auditp,.autobar,.under,.imp-ctl,.kg,.br-core,.br-row,.tl div,.mnode,.lobe-panel,.ia-ev,.h-lbl.reg{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
-/* lemon mark doubles as the P of the wordmark */
-.pz-logo-p{gap:0;align-items:flex-end}
-.pz-logo-p img{height:46px}
-.pz-logo-p span{font-size:40px;margin-left:-5px;margin-bottom:-3px}
-@media (max-width:900px){.pz-logo-p img{height:40px}.pz-logo-p span{font-size:33px}}
