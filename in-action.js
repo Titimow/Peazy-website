@@ -304,6 +304,12 @@ function drawEdges() {
   if (window.innerWidth <= 900) return;
   var wr = mapEl.getBoundingClientRect();
   svg.setAttribute('viewBox', '0 0 ' + wr.width + ' ' + wr.height);
+  var placed = [];
+  /* two labels can be on screen at once if their edges share a tile or a scenario step */
+  var together = function (p, q) {
+    if (p.a === q.a || p.a === q.b || p.b === q.a || p.b === q.b) return true;
+    return SCEN.some(function (sc) { return sc.steps.some(function (st) { return st.e.indexOf(p.id) >= 0 && st.e.indexOf(q.id) >= 0; }); });
+  };
   EDGES.forEach(function (e, idx) {
     var a = nodeEl(e.a), b = nodeEl(e.b); if (!a || !b) return;
     var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
@@ -321,6 +327,30 @@ function drawEdges() {
     var ly = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
     html += '<text x="' + lx.toFixed(1) + '" y="' + (ly - 7).toFixed(1) + '" text-anchor="middle">' + e.label + '</text>';
     g.innerHTML = html; svg.appendChild(g);
+    /* keep the label inside the gap between the two columns, never under a tile */
+    var tx = g.querySelector('text'), w = tx.getComputedTextLength(), room = x2 - x1 - 20;
+    if (w > room && e.label.indexOf(' ') > 0) {
+      /* too wide for the gap: break it over two lines at the space nearest the middle */
+      var words = e.label.split(' '), best = 1, bd = 1e9;
+      for (var i = 1; i < words.length; i++) { var dd = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length); if (dd < bd) { bd = dd; best = i; } }
+      tx.textContent = '';
+      [words.slice(0, best).join(' '), words.slice(best).join(' ')].forEach(function (line, j) {
+        var ts = document.createElementNS('http://www.w3.org/2000/svg', 'tspan'); ts.textContent = line; ts.setAttribute('dy', j ? '13' : '-6'); tx.appendChild(ts);
+      });
+      w = 0; $$('tspan', tx).forEach(function (ts) { w = Math.max(w, ts.getComputedTextLength()); });
+    }
+    if (w > room) tx.style.fontSize = Math.max(8, Math.floor(11 * room / w)) + 'px', w = room;
+    var lo = x1 + w / 2 + 10, hi = x2 - w / 2 - 10, fx = (lo > hi ? (x1 + x2) / 2 : Math.min(hi, Math.max(lo, lx))).toFixed(1);
+    tx.setAttribute('x', fx); $$('tspan', tx).forEach(function (ts) { ts.setAttribute('x', fx); });
+    /* nudge it vertically until it clears the labels already placed */
+    var bb = tx.getBBox(), shift = 0;
+    for (var tries = 0; tries < 12; tries++) {
+      var hit = placed.filter(function (q) { return together(e, q.e) && bb.x < q.x + q.width + 4 && q.x < bb.x + bb.width + 4 && bb.y + shift < q.y + q.height + 2 && q.y < bb.y + shift + bb.height + 2; })[0];
+      if (!hit) break;
+      shift = (bb.y + shift + bb.height / 2 < hit.y + hit.height / 2) ? hit.y - bb.height - 3 - bb.y : hit.y + hit.height + 3 - bb.y;
+    }
+    if (shift) tx.setAttribute('transform', 'translate(0 ' + shift.toFixed(1) + ')');
+    placed.push({ e: e, x: bb.x, y: bb.y + shift, width: bb.width, height: bb.height });
   });
   refreshMap();
 }
