@@ -48,6 +48,10 @@ header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);back
 .pz-logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
 .pz-logo img{height:40px;width:auto;display:block}
 .pz-logo span{font-size:36px;line-height:1;color:var(--ink)}
+/* lemon mark doubles as the P of the wordmark */
+.pz-logo-p{gap:0;align-items:flex-end}
+.pz-logo-p img{height:46px}
+.pz-logo-p span{font-size:40px;margin-left:-5px;margin-bottom:-3px}
 .pz-navlinks{display:flex;align-items:center;gap:28px;font-size:15px;font-weight:500}
 .pz-navlinks > a,.pz-dd > button{color:#33304A;text-decoration:none;background:none;border:0;padding:0;font:inherit;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .pz-dd{position:relative}
@@ -263,6 +267,7 @@ footer{background:#1B1438;color:#C9C1F0}
 @media (max-width: 640px){
 .pz-nav{padding:10px 16px;gap:12px}
 .pz-logo img{height:36px}.pz-logo span{font-size:32px}
+.pz-logo-p img{height:40px}.pz-logo-p span{font-size:33px}
 .pz-nav-cta{padding:0 14px;font-size:14px}
 .pz-dd-panel{grid-template-columns:1fr}
 .head{margin-bottom:32px}

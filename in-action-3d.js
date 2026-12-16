@@ -151,7 +151,7 @@ function hero() {
     { l: 'ERP', s: 'costs · sales · stock', p: [-1.7, -2.1, 0.6], in: true }, { l: 'Invoices', s: 'every line, every rebate', p: [-0.6, -2.6, 1.1], in: true },
     { l: 'Contracts', s: 'clauses · PDFs', p: [0.5, -2.25, 1.2], in: true }, { l: 'CRM', s: 'deal context', p: [1.6, -2.6, 1.0], in: true },
     { l: 'Market', s: 'indices · competitor prices', p: [2.7, -2.0, 0.4], in: true },
-    { l: 'Price points', s: 'optimised per customer', p: [-2.55, 2.0, 0.6], in: false }, { l: 'Quotes', s: 'inside the guardrails', p: [-1.45, 2.7, 0.9], in: false },
+    { l: 'Price points', s: 'optimised per customer', p: [-2.2, 1.75, 0.6], in: false }, { l: 'Quotes', s: 'inside the guardrails', p: [-1.45, 2.7, 0.9], in: false },
     { l: 'ERP & price lists', s: 'executed correctly', p: [-0.35, 2.25, 1.0], in: false }, { l: 'Claude · Gemini', s: 'answers as tiles', p: [0.8, 2.85, 1.0], in: false },
     { l: 'Next best actions', s: 'for sales and pricing', p: [1.95, 2.35, 0.9], in: false }, { l: 'Leadership', s: 'margin impact tracked', p: [3.1, 1.8, 0.4], in: false }
   ];
