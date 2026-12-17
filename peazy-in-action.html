@@ -128,11 +128,12 @@
 <section id="calc" class="sec-grey"><div class="ia-wrap">
 <div class="ia-h"><span class="ia-tag">2 · hard calculations</span>
 <h2>The maths is deterministic. Move a slider and check it.</h2>
-<p class="lede">No model ever improvises a customer's price. Waterfalls, margin floors, indexation and bridges are plain, auditable calculations. AI only reads around them. These four run for real in your browser, on illustrative numbers.</p></div>
+<p class="lede">No model ever improvises a customer's price. Waterfalls, margin floors, indexation and bridges are plain, auditable calculations. AI only reads around them. These five run for real in your browser, on illustrative numbers.</p></div>
 <div class="tabs" role="tablist" id="ctabs">
 <button type="button" role="tab" aria-selected="true" data-calc="wf"><span class="dot c"></span>Price waterfall and floor</button>
 <button type="button" role="tab" aria-selected="false" data-calc="pvm"><span class="dot c"></span>Margin bridge (PVM)</button>
 <button type="button" role="tab" aria-selected="false" data-calc="idx"><span class="dot c"></span>Indexation</button>
+<button type="button" role="tab" aria-selected="false" data-calc="ladder"><span class="dot c"></span>Value ladders</button>
 <button type="button" role="tab" aria-selected="false" data-calc="rules"><span class="dot c"></span>Price rules</button>
 </div>
 
@@ -151,12 +152,14 @@
 <div class="vz"><div style="overflow-x:auto"><table class="ct" id="idx-tbl"></table></div><div class="kv" id="idx-kv"></div><div class="trace" id="idx-trace"></div></div>
 </div>
 
-<div class="cpanel a-value" id="p-rules">
-<div><h3>Rules that move with the price</h3><p class="why">Value letters keep a premium product at a fixed index to the standard product, so one base change reprices the whole range. Transport surcharges follow order-value bands and what each segment is entitled to.</p></div>
-<div class="vz two">
-<div><h3 style="font-size:18px">Value letters</h3><div id="vl-ctrl"></div><div id="vl-viz"></div></div>
-<div><h3 style="font-size:18px">Tiered transport surcharge</h3><div id="sc-ctrl"></div><div id="sc-viz"></div></div>
+<div class="cpanel a-value" id="p-ladder">
+<div><h3>Value ladders</h3><p class="why">A value ladder ranks a product family by what each step adds for the customer, and ties every step to the reference product with an index. Change the base and the whole family moves with it. Discounts are checked against the ladder, so a better product never ends up cheaper than a lesser one. It is the practical first step towards value-based pricing.</p><div id="vl-ctrl"></div></div>
+<div class="vz"><div id="vl-viz"></div></div>
 </div>
+
+<div class="cpanel a-pm" id="p-rules">
+<div><h3>Rules that follow the order</h3><p class="why">Transport surcharges follow order-value bands and what each segment is entitled to. The rule lives in Peazy, so every rep and every quote applies it the same way.</p><div id="sc-ctrl"></div></div>
+<div class="vz"><div id="sc-viz"></div></div>
 </div>
 <p class="ia-note" style="margin-top:14px">Illustrative numbers. Peazy's engine runs the same logic on your own price lists, costs and contracts, and every result carries its trace.</p>
 </div></section>
