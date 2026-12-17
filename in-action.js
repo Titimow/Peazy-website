@@ -172,12 +172,12 @@ var NODES = [
     impact: 'Part of 2 to 5 pt of price with Quote: active revenue management.', demo: { t: 'calc', id: 'pvm', l: 'Open the margin bridge' }, demo2: { t: 'agent', id: 'signal', l: 'Run the signal watcher' } },
   { id: 'pm', col: 'core', cls: 'mod a-pm', ic: 'gear', t: 'Price management', s: 'Module 2 · Set and keep the right price', tags: ['c', 'a'], ph: 'live',
     what: 'Keeps every price list current as costs and contracts change, so the price you planned is the price your customers get.',
-    inn: ['Price levels and rules', 'Index values', 'Contract clauses'], out: ['New price list versions', 'Guardrails for contract, spot and project deals'],
+    inn: ['Price levels and rules', 'Index values', 'Contract clauses', 'Customer prices agreed in signed quotes'], out: ['New price list versions', 'Guardrails for contract, spot and project deals'],
     calc: ['Indexation engine: formula, trigger, cap', 'Value ladders indexed to a reference product', 'Tiered rules, such as transport surcharges'], agent: ['Extract clauses from contract PDFs', 'Check terms against the playbook'],
     impact: 'About 1 pt of price: costs passed on in time, lists free of errors.', demo: { t: 'calc', id: 'idx', l: 'Run indexation' }, demo2: { t: 'agent', id: 'contract', l: 'Run clause extraction' } },
   { id: 'quote', col: 'core', cls: 'mod a-quote', ic: 'send', t: 'Quote', s: 'Module 3 · Quote fast, inside the guardrails', tags: ['c', 'a'], ph: 'live',
     what: 'Sales gets the right price while building the quote. Good deals go out the same day and only the exceptions need a second look. Sales sees prices, not margins.',
-    inn: ['Guardrails from the core', 'Deal context from CRM', 'Quote history'], out: ['Quotes, approvals, signed prices to the ERP'],
+    inn: ['Guardrails from the core', 'Deal context from CRM', 'Quote history'], out: ['Quotes, approvals, signed prices to the ERP', 'A signed quote that becomes the customer\'s contract price list', 'The agreed price, back in price management as this customer\'s master price'],
     calc: ['Waterfall from list to pocket price', 'Margin floor and corridor per segment', 'Multi-tier approval routing by severity'], agent: ['Approval briefing in plain language', 'Win guidance with provenance'],
     impact: 'Discounts stay under control, deal after deal.', demo: { t: 'calc', id: 'wf', l: 'Try the waterfall' }, demo2: { t: 'agent', id: 'approval', l: 'Run approval briefing' } },
   { id: 'value', col: 'core', cls: 'mod a-value', ic: 'bulb', t: 'Value', s: 'Add-on · Price on value, sell on value', tags: ['c', 'a'], ph: 'road', phl: 'Add-on',
@@ -199,8 +199,8 @@ var NODES = [
     what: 'The final signed price goes back to the system of execution. Order handling, invoicing and revenue recognition stay in the ERP.',
     inn: ['Signed quotes', 'Approved price list versions'], out: ['Prices in your ERP, translated by one adapter'], impact: 'No double entry between pricing and ERP.' },
   { id: 'docs', col: 'out', ic: 'link', t: 'Branded price lists', s: 'Customer-facing documents', tags: ['d'], ph: 'road', phl: 'Phase 4',
-    what: 'Customer-facing price list documents generated from the same governed data, so what the customer sees is what the ERP will invoice.',
-    inn: ['Approved price list versions', 'Value ladder prices'], out: ['Branded price list documents', 'Price increase letters, drafted per customer'], agent: ['Draft the customer letter that explains a price change'], impact: 'No more copy-paste price sheets, and price increases explained well.' },
+    what: 'Customer-facing price list documents generated from the same governed data, so what the customer sees is what the ERP will invoice. When a signed quote is the agreement, it becomes that customer\'s own contract price list.',
+    inn: ['Approved price list versions', 'Signed quotes that act as a contract', 'Value ladder prices'], out: ['Branded price list documents', 'Price increase letters, drafted per customer'], agent: ['Draft the customer letter that explains a price change'], impact: 'No more copy-paste price sheets, and price increases explained well.' },
   { id: 'actions', col: 'out', ic: 'eye', t: 'Next best actions', s: 'Price fixes, offers, renewals, calls, ranked by value', tags: ['a'], ph: 'live',
     what: 'Pricing managers and account managers each get a short list, ranked by what is at stake. No dashboards to dig through. An action can be a price correction, a renewal to prepare, a cross-sell offer, a discount to pull back or a customer to call.',
     inn: ['Signals and price gaps from Insights', 'Recommendations from the agents'], out: ['Ranked actions with owner, value at stake and the reason'], impact: 'Every week the team works on the moves that are worth the most.' },
@@ -226,7 +226,7 @@ var EDGES = [
   ['voice', 'quote', 'rep debrief', 'a'], ['voice', 'agents', 'speech to draft', 'a'],
   ['insights', 'prices', 'price gaps, corridors', 'c'], ['pm', 'prices', 'new price points', 'c'], ['value', 'prices', 'value-based prices', 'c'],
   ['pm', 'erpout', 'price list versions', 'c'], ['quote', 'erpout', 'signed quote', 'd'], ['pm', 'docs', 'approved versions', 'd'], ['value', 'docs', 'value ladders', 'c'],
-  ['insights', 'actions', 'signals', 'a'], ['quote', 'worklist', 'breach + briefing', 'a'], ['quote', 'sign', 'quote to sign', 'd'],
+  ['insights', 'actions', 'signals', 'a'], ['quote', 'worklist', 'breach + briefing', 'a'], ['quote', 'sign', 'quote to sign', 'd'], ['quote', 'docs', 'customer price list', 'd'], ['quote', 'pm', 'customer master price', 'd'],
   ['insights', 'assist', 'bridge, signals', 'a'], ['quote', 'assist', 'quote tiles', 'a'], ['value', 'assist', 'value story', 'a'],
   ['insights', 'reports', 'margin bridge', 'c'], ['core', 'reports', 'price realisation', 'c'],
   ['agents', 'prices', 'proposed corrections', 'a'], ['agents', 'docs', 'price letters', 'a'], ['agents', 'actions', 'why + next step', 'a'],
@@ -254,7 +254,8 @@ var SCEN = [
     { n: ['quote'], e: [], c: 'The waterfall runs: list, discounts, invoice price, margin. 2.6 points under the floor.', i: 'Hard calc' },
     { n: ['quote', 'worklist', 'agents'], e: ['quote-worklist', 'agents-worklist'], c: 'Only because it breaches, the quote enters the approval worklist. An agent adds a briefing: history, deal context, similar customers.', i: 'Agent' },
     { n: ['quote', 'sign'], e: ['quote-sign'], c: 'Approved, sent, signed. Two paths lead to one locked state.', i: 'Locked + logged' },
-    { n: ['quote', 'erpout'], e: ['quote-erpout'], c: 'The signed quote lands in the ERP. The price you agreed is the price that is invoiced.', i: 'Discounts under control' }] },
+    { n: ['quote', 'erpout'], e: ['quote-erpout'], c: 'The signed quote lands in the ERP. The price you agreed is the price that is invoiced.', i: 'Discounts under control' },
+    { n: ['quote', 'pm', 'docs'], e: ['quote-pm', 'quote-docs'], c: 'If the quote is the agreement, the price flows back to price management as this customer\'s master price, and becomes their contract price list, in your branding.', i: 'One source' }] },
   { id: 'quiet', t: 'A customer goes quiet', steps: [
     { n: ['inv', 'erp', 'insights'], e: ['inv-insights', 'erp-insights'], c: 'Invoice lines and sales actuals flow into Insights every night.', i: 'Data' },
     { n: ['insights', 'crm'], e: ['crm-insights'], c: 'Account attributes place the customer in a behavioural cluster of similar buyers.', i: 'Data' },
@@ -314,8 +315,16 @@ function drawEdges() {
     var a = nodeEl(e.a), b = nodeEl(e.b); if (!a || !b) return;
     var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
     var x1 = ra.right - wr.left, y1 = ra.top + ra.height / 2 - wr.top, x2 = rb.left - wr.left, y2 = rb.top + rb.height / 2 - wr.top;
-    var dx = Math.max(30, (x2 - x1) * 0.55);
-    var d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + dx) + ' ' + y1 + ' ' + (x2 - dx) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+    var loop = NODE[e.a].col === NODE[e.b].col, gl = x1, gr = x2, dx, d;
+    if (loop) {
+      /* same column: curve out to the right and back in */
+      x2 = rb.right - wr.left; var bx = Math.max(x1, x2) + 70, outN = $('.mnode[data-id="prices"]', mapEl);
+      gr = outN ? outN.getBoundingClientRect().left - wr.left : bx + 200; dx = 0;
+      d = 'M' + x1 + ' ' + y1 + ' C' + bx + ' ' + y1 + ' ' + bx + ' ' + y2 + ' ' + x2 + ' ' + y2;
+    } else {
+      dx = Math.max(30, (x2 - x1) * 0.55);
+      d = 'M' + x1 + ' ' + y1 + ' C' + (x1 + dx) + ' ' + y1 + ' ' + (x2 - dx) + ' ' + y2 + ' ' + x2 + ' ' + y2;
+    }
     var kind = e.kind === 'a' ? 'k-agent' : e.kind === 'c' ? 'k-calc' : 'k-data';
     var g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'edge ' + kind); g.dataset.id = e.id;
     var len = Math.hypot(x2 - x1, y2 - y1), dur = Math.max(2.2, len / 120);
@@ -325,10 +334,11 @@ function drawEdges() {
     var t = NODE[e.b].col === 'out' ? 0.67 : NODE[e.a].col === 'src' ? 0.28 : 0.5, u = 1 - t;
     var lx = u * u * u * x1 + 3 * u * u * t * (x1 + dx) + 3 * u * t * t * (x2 - dx) + t * t * t * x2;
     var ly = u * u * u * y1 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y2;
+    if (loop) { lx = gl + 140; ly = (y1 + y2) / 2 + 4; }
     html += '<text x="' + lx.toFixed(1) + '" y="' + (ly - 7).toFixed(1) + '" text-anchor="middle">' + e.label + '</text>';
     g.innerHTML = html; svg.appendChild(g);
     /* keep the label inside the gap between the two columns, never under a tile */
-    var tx = g.querySelector('text'), w = tx.getComputedTextLength(), room = x2 - x1 - 20;
+    var tx = g.querySelector('text'), w = tx.getComputedTextLength(), room = gr - gl - 20;
     if (w > room && e.label.indexOf(' ') > 0) {
       /* too wide for the gap: break it over two lines at the space nearest the middle */
       var words = e.label.split(' '), best = 1, bd = 1e9;
@@ -340,15 +350,12 @@ function drawEdges() {
       w = 0; $$('tspan', tx).forEach(function (ts) { w = Math.max(w, ts.getComputedTextLength()); });
     }
     if (w > room) tx.style.fontSize = Math.max(8, Math.floor(11 * room / w)) + 'px', w = room;
-    var lo = x1 + w / 2 + 10, hi = x2 - w / 2 - 10, fx = (lo > hi ? (x1 + x2) / 2 : Math.min(hi, Math.max(lo, lx))).toFixed(1);
+    var lo = gl + w / 2 + (loop ? 78 : 10), hi = gr - w / 2 - 10, fx = (lo > hi ? (gl + gr) / 2 : Math.min(hi, Math.max(lo, lx))).toFixed(1);
     tx.setAttribute('x', fx); $$('tspan', tx).forEach(function (ts) { ts.setAttribute('x', fx); });
     /* nudge it vertically until it clears the labels already placed */
-    var bb = tx.getBBox(), shift = 0;
-    for (var tries = 0; tries < 12; tries++) {
-      var hit = placed.filter(function (q) { return together(e, q.e) && bb.x < q.x + q.width + 4 && q.x < bb.x + bb.width + 4 && bb.y + shift < q.y + q.height + 2 && q.y < bb.y + shift + bb.height + 2; })[0];
-      if (!hit) break;
-      shift = (bb.y + shift + bb.height / 2 < hit.y + hit.height / 2) ? hit.y - bb.height - 3 - bb.y : hit.y + hit.height + 3 - bb.y;
-    }
+    var bb = tx.getBBox(), shift = 0, step = bb.height + 4;
+    var clash = function (sh) { return placed.some(function (q) { return together(e, q.e) && bb.x < q.x + q.width + 4 && q.x < bb.x + bb.width + 4 && bb.y + sh < q.y + q.height + 2 && q.y < bb.y + sh + bb.height + 2; }); };
+    for (var k2 = 0; k2 < 16; k2++) { var sh = (k2 % 2 ? 1 : -1) * Math.ceil(k2 / 2) * step; if (!clash(sh)) { shift = sh; break; } }
     if (shift) tx.setAttribute('transform', 'translate(0 ' + shift.toFixed(1) + ')');
     placed.push({ e: e, x: bb.x, y: bb.y + shift, width: bb.width, height: bb.height });
   });
