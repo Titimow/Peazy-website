@@ -113,7 +113,7 @@ body.no3d .ia-hero::after{content:"";position:absolute;right:8%;top:50%;width:mi
 .seg{display:inline-flex;flex-wrap:wrap;gap:6px}
 .seg button,.chip{font:inherit;font-size:13.5px;font-weight:500;min-height:38px;padding:0 15px;border-radius:999px;border:1px solid var(--bd2);background:rgba(255,255,255,.03);color:#DCD7F8;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
 .seg button:hover,.chip:hover{background:rgba(255,255,255,.09);color:#fff;border-color:rgba(255,255,255,.45)}
-.seg button[aria-pressed=true],.seg button.on{background:var(--neo-y);color:var(--ink);border-color:var(--neo-y);box-shadow:0 0 24px -4px rgba(246,209,64,.65)}
+.seg button[aria-pressed=true],.seg button.on,.chip.on{background:var(--neo-y);color:var(--ink);border-color:var(--neo-y);box-shadow:0 0 24px -4px rgba(246,209,64,.65)}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .dot.d{background:var(--neo-p);box-shadow:0 0 8px var(--neo-p)}.dot.c{background:var(--neo-y);box-shadow:0 0 8px var(--neo-y)}.dot.a{background:var(--neo-l);box-shadow:0 0 8px var(--neo-l)}.dot.h{background:#fff;box-shadow:0 0 8px #fff}
 .seg button[aria-pressed=true] .dot{box-shadow:none;border:1px solid var(--ink)}
@@ -242,6 +242,10 @@ table.ct td.r,table.ct th.r{text-align:right;font-family:var(--mono)}
 .btn.sm{min-height:44px;font-size:15px;padding:0 20px;cursor:pointer;font-family:inherit}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .stair{width:100%;height:auto;display:block}
+.seg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 16px}.seg-l{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--so);margin-right:4px}
+.vl-alt{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mu)}
+.ladder{width:100%;max-width:460px;margin:0 auto;height:auto;display:block;overflow:visible}
+.ladder text{fill:var(--tx)}.ladder .lv{font:600 13px var(--mono);fill:#fff}.ladder .lx{font:500 11px var(--mono);fill:var(--so)}.ladder .ln{font:600 13px var(--sans,inherit)}.ladder .ld{font:400 10px var(--sans,inherit);fill:var(--mu)}
 .stair path{filter:drop-shadow(0 0 6px rgba(246,209,64,.8))}
 .stair text{font:500 11.5px var(--mono);fill:var(--mu)}
 

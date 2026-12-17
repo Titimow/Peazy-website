@@ -173,7 +173,7 @@ var NODES = [
   { id: 'pm', col: 'core', cls: 'mod a-pm', ic: 'gear', t: 'Price management', s: 'Module 2 · Set and keep the right price', tags: ['c', 'a'], ph: 'live',
     what: 'Keeps every price list current as costs and contracts change, so the price you planned is the price your customers get.',
     inn: ['Price levels and rules', 'Index values', 'Contract clauses'], out: ['New price list versions', 'Guardrails for contract, spot and project deals'],
-    calc: ['Indexation engine: formula, trigger, cap', 'Value letters that move with a base price', 'Tiered rules, such as transport surcharges'], agent: ['Extract clauses from contract PDFs', 'Check terms against the playbook'],
+    calc: ['Indexation engine: formula, trigger, cap', 'Value ladders indexed to a reference product', 'Tiered rules, such as transport surcharges'], agent: ['Extract clauses from contract PDFs', 'Check terms against the playbook'],
     impact: 'About 1 pt of price: costs passed on in time, lists free of errors.', demo: { t: 'calc', id: 'idx', l: 'Run indexation' }, demo2: { t: 'agent', id: 'contract', l: 'Run clause extraction' } },
   { id: 'quote', col: 'core', cls: 'mod a-quote', ic: 'send', t: 'Quote', s: 'Module 3 · Quote fast, inside the guardrails', tags: ['c', 'a'], ph: 'live',
     what: 'Sales gets the right price while building the quote. Good deals go out the same day and only the exceptions need a second look. Sales sees prices, not margins.',
@@ -183,7 +183,7 @@ var NODES = [
   { id: 'value', col: 'core', cls: 'mod a-value', ic: 'bulb', t: 'Value', s: 'Add-on · Price on value, sell on value', tags: ['c', 'a'], ph: 'road', phl: 'Add-on',
     what: 'For companies that want to move beyond cost-plus. Price on what the offer is worth to the customer, and help sales defend it. The coach advises, the rep decides.',
     inn: ['Value drivers per product', 'Customer and deal context'], out: ['Value-based prices', 'A value story for the rep'],
-    calc: ['Multipliers tied to product attributes', 'Value letters'], agent: ['AI-guided setup of the value model', 'Sales coach for value selling'], impact: 'Up to +4 pt of price on top.', demo: { t: 'calc', id: 'rules', l: 'See value letters' } },
+    calc: ['Value ladders: price steps that follow value', 'Multipliers tied to product attributes'], agent: ['AI-guided setup of the value model', 'Sales coach for value selling'], impact: 'Up to +4 pt of price on top.', demo: { t: 'calc', id: 'ladder', l: 'Climb a value ladder' } },
   { id: 'agents', col: 'core', cls: 'agentlayer', ic: 'bolt', t: 'Agent layer', s: 'Specialised agents on one shared substrate', tags: ['a'], ph: 'live',
     what: 'A crew of specialised agents works on the same price, customer, contract and quote graph. They read what people used to retype, spot what people used to miss and prepare what people used to write. They touch every step from source file to signed price, and all follow one rule: prepare, a person decides.',
     inn: ['Contract PDFs and messy price files', 'Rep calls and debriefs', 'Signals and breaches from the modules', 'Deal context from the CRM'], out: ['Price recommendations with the reason', 'Next best actions per account', 'Approval briefings', 'Price letters and customer communication', 'Answers with provenance in Claude and Gemini', 'Entries in the audit log, including why'],
@@ -200,7 +200,7 @@ var NODES = [
     inn: ['Signed quotes', 'Approved price list versions'], out: ['Prices in your ERP, translated by one adapter'], impact: 'No double entry between pricing and ERP.' },
   { id: 'docs', col: 'out', ic: 'link', t: 'Branded price lists', s: 'Customer-facing documents', tags: ['d'], ph: 'road', phl: 'Phase 4',
     what: 'Customer-facing price list documents generated from the same governed data, so what the customer sees is what the ERP will invoice.',
-    inn: ['Approved price list versions', 'Value letters'], out: ['Branded price list documents', 'Price increase letters, drafted per customer'], agent: ['Draft the customer letter that explains a price change'], impact: 'No more copy-paste price sheets, and price increases explained well.' },
+    inn: ['Approved price list versions', 'Value ladder prices'], out: ['Branded price list documents', 'Price increase letters, drafted per customer'], agent: ['Draft the customer letter that explains a price change'], impact: 'No more copy-paste price sheets, and price increases explained well.' },
   { id: 'actions', col: 'out', ic: 'eye', t: 'Next best actions', s: 'Price fixes, offers, renewals, calls, ranked by value', tags: ['a'], ph: 'live',
     what: 'Pricing managers and account managers each get a short list, ranked by what is at stake. No dashboards to dig through. An action can be a price correction, a renewal to prepare, a cross-sell offer, a discount to pull back or a customer to call.',
     inn: ['Signals and price gaps from Insights', 'Recommendations from the agents'], out: ['Ranked actions with owner, value at stake and the reason'], impact: 'Every week the team works on the moves that are worth the most.' },
@@ -225,7 +225,7 @@ var EDGES = [
   ['mkt', 'pm', 'index values', 'd'], ['mkt', 'insights', 'market price points', 'd'],
   ['voice', 'quote', 'rep debrief', 'a'], ['voice', 'agents', 'speech to draft', 'a'],
   ['insights', 'prices', 'price gaps, corridors', 'c'], ['pm', 'prices', 'new price points', 'c'], ['value', 'prices', 'value-based prices', 'c'],
-  ['pm', 'erpout', 'price list versions', 'c'], ['quote', 'erpout', 'signed quote', 'd'], ['pm', 'docs', 'approved versions', 'd'], ['value', 'docs', 'value letters', 'c'],
+  ['pm', 'erpout', 'price list versions', 'c'], ['quote', 'erpout', 'signed quote', 'd'], ['pm', 'docs', 'approved versions', 'd'], ['value', 'docs', 'value ladders', 'c'],
   ['insights', 'actions', 'signals', 'a'], ['quote', 'worklist', 'breach + briefing', 'a'], ['quote', 'sign', 'quote to sign', 'd'],
   ['insights', 'assist', 'bridge, signals', 'a'], ['quote', 'assist', 'quote tiles', 'a'], ['value', 'assist', 'value story', 'a'],
   ['insights', 'reports', 'margin bridge', 'c'], ['core', 'reports', 'price realisation', 'c'],
@@ -572,10 +572,45 @@ $$('#ctabs button').forEach(function (b) { b.addEventListener('click', function 
 
 /* --- rules --- */
 (function () {
-  var vl = sliders($('#vl-ctrl'), [{ id: 'base', label: 'Base price, standard product', min: 6, max: 16, step: 0.25, val: 10, fmt: function (x) { return eur(x, 2); } }], renderVL);
+  /* value ladder: each step is indexed to the reference product and justified by what it adds */
+  /* steps come from what each segment values and pays for, compared with its next-best alternative */
+  var SEGS = {
+    inst: { l: 'Installers', alt: 'Next-best alternative: a generic board at about the Standard price.', steps: [['Standard', 100, 'The reference product'], ['Plus', 115, '30% longer lifetime'], ['Premium', 124, 'Moisture resistant'], ['Fire-safe', 132, 'Fire class A2 certified']] },
+    proj: { l: 'Industrial projects', alt: 'Next-best alternative: a certified competitor panel, about 10% above Standard.', steps: [['Standard', 100, 'The reference product'], ['Plus', 106, '30% longer lifetime'], ['Premium', 118, 'Moisture resistant'], ['Fire-safe', 150, 'Fire class A2 certified']] }
+  };
+  var vseg = 'inst', STEPS = SEGS[vseg].steps;
+  var GAP = 5;
+  var vl = sliders($('#vl-ctrl'), [
+    { id: 'base', label: 'Base price, Standard', min: 6, max: 16, step: 0.25, val: 10, fmt: function (x) { return eur(x, 2); } },
+    { id: 'disc', label: 'Discount a rep gives on Premium', min: 0, max: 25, step: 1, val: 2, fmt: function (x) { return x + '%'; } }
+  ], renderVL);
+  var segRow = el('div', 'seg-row', '<span class="seg-l">Segment</span>' + Object.keys(SEGS).map(function (k) { return '<button type="button" class="chip' + (k === vseg ? ' on' : '') + '" data-vseg="' + k + '">' + SEGS[k].l + '</button>'; }).join(''));
+  $('#vl-ctrl').insertBefore(segRow, $('#vl-ctrl').firstChild);
+  $$('[data-vseg]', segRow).forEach(function (b) { b.addEventListener('click', function () { vseg = b.dataset.vseg; STEPS = SEGS[vseg].steps; $$('[data-vseg]', segRow).forEach(function (x) { x.classList.toggle('on', x === b); }); renderVL(); }); });
   function renderVL() {
-    var rows = [['Standard', 100], ['Premium', 120], ['Fire-protection', 135]];
-    $('#vl-viz').innerHTML = '<table class="ct"><tr><th>Product</th><th class="r">Index</th><th class="r">Price</th></tr>' + rows.map(function (r) { return '<tr><td><b>' + r[0] + '</b></td><td class="r">' + r[1] + '</td><td class="r"><b>' + eur(vl.base * r[1] / 100, 2) + '</b></td></tr>'; }).join('') + '</table><div class="trace" style="margin-top:12px">One change to the base reprices the whole range. Premium stays at index 120, so the value you charge for it never silently erodes.</div>';
+    var list = STEPS.map(function (r) { return vl.base * r[1] / 100; });
+    var net = list.slice(); net[2] = list[2] * (1 - vl.disc / 100);
+    var above = (net[2] / list[1] - 1) * 100, breaks = above < GAP;
+    var W = 360, H = 210, top = 34, base = H - 34, bw = 62, gap = (W - 20 - bw * 4) / 3, max = list[3] * 1.06;
+    var yv = function (v) { return base - v / max * (base - top); };
+    var svgp = '';
+    STEPS.forEach(function (r, i) {
+      var x = 10 + i * (bw + gap), yl = yv(list[i]), yn = yv(net[i]), bad = i === 2 && breaks, cut = i === 2 && vl.disc > 0;
+      var col = bad ? '#FF6B8A' : i === 0 ? '#8B7CF6' : '#F6D140';
+      if (cut) svgp += '<rect x="' + x + '" y="' + yl.toFixed(1) + '" width="' + bw + '" height="' + (base - yl).toFixed(1) + '" rx="8" fill="none" stroke="' + col + '" stroke-opacity=".55" stroke-dasharray="4 4"/>';
+      svgp += '<rect x="' + x + '" y="' + yn.toFixed(1) + '" width="' + bw + '" height="' + (base - yn).toFixed(1) + '" rx="8" fill="' + col + '" fill-opacity="' + (bad ? .35 : .22) + '" stroke="' + col + '" stroke-width="2"/>';
+      svgp += '<text class="lv" x="' + (x + bw / 2) + '" y="' + (Math.min(yl, yn) - 9).toFixed(1) + '" text-anchor="middle">' + eur(net[i], 2) + '</text>';
+      svgp += '<text class="lx" x="' + (x + bw / 2) + '" y="' + (yn + 20).toFixed(1) + '" text-anchor="middle">' + r[1] + '</text>';
+      svgp += '<text class="ln" x="' + (x + bw / 2) + '" y="' + (base + 20) + '" text-anchor="middle">' + r[0] + '</text>';
+    });
+    $('#vl-viz').innerHTML = '<svg class="ladder" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Value ladder with four products">' +
+      '<line x1="4" x2="' + (W - 4) + '" y1="' + base + '" y2="' + base + '" stroke="rgba(255,255,255,.25)"/>' + svgp + '</svg>' +
+      '<p class="vl-alt">' + SEGS[vseg].alt + ' Each step is what this segment pays extra for that feature.</p>' +
+      '<table class="ct" style="margin-top:10px"><tr><th>Step</th><th>What it adds</th><th class="r">Index</th><th class="r">Price</th></tr>' +
+      STEPS.map(function (r, i) { return '<tr' + (i === 2 && vl.disc ? ' class="ev"' : '') + '><td><b>' + r[0] + '</b></td><td>' + r[2] + '</td><td class="r">' + r[1] + '</td><td class="r"><b>' + eur(net[i], 2) + '</b>' + (i === 2 && vl.disc ? '<small style="display:block;color:var(--mu)">list ' + eur(list[i], 2) + '</small>' : '') + '</td></tr>'; }).join('') + '</table>' +
+      '<div class="verdict ' + (breaks ? 'bad' : 'ok') + '" style="margin-top:12px"><span class="big">' + (breaks ? 'Breaks' : 'Holds') + '</span><span>' +
+      (breaks ? 'Premium would sell at ' + eur(net[2], 2) + (above < 0 ? ', below Plus at ' + eur(list[1], 2) + '.' : ', only ' + nf(above, 1) + '% above Plus.') + ' The ladder needs at least ' + GAP + '% per step, so this goes to approval with the reason.'
+              : 'Every step stays at least ' + GAP + '% above the one below. Change the base and all four prices move together.') + '</span></div>';
   }
   var sc = sliders($('#sc-ctrl'), [{ id: 'ov', label: 'Order value (net)', min: 200, max: 3000, step: 50, val: 800, fmt: function (x) { return eur(x); } }], renderSC);
   var seg = el('div', 'tg', '<span style="font-size:14px;font-weight:600">Segment includes free transport<small style="display:block;font-weight:400;color:var(--muted);font-size:12.5px">An entitlement set by policy, not by the rep</small></span><label class="sw"><input type="checkbox" id="sc-ent" aria-label="Free transport entitlement"><i></i></label>');
@@ -588,7 +623,7 @@ $$('#ctabs button').forEach(function (b) { b.addEventListener('click', function 
     var line = ent ? 'M' + x(200) + ' ' + y(0) + ' L' + x(3000) + ' ' + y(0) : 'M' + pts.map(function (p) { return x(p[0]) + ' ' + y(p[1]); }).join(' L');
     $('#sc-viz').innerHTML = '<svg class="stair" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Transport surcharge by order value"><line x1="34" x2="' + (W - 10) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="rgba(255,255,255,.25)" stroke-width="1.5"/><path d="' + line + '" fill="none" stroke="#F6D140" stroke-width="3" stroke-linejoin="round"/><line x1="' + x(sc.ov) + '" x2="' + x(sc.ov) + '" y1="14" y2="' + y(0) + '" stroke="#8B7CF6" stroke-dasharray="4 4"/><circle cx="' + x(sc.ov) + '" cy="' + y(f) + '" r="7" fill="#F6D140" stroke="#fff" stroke-width="2.5"/><text x="34" y="' + (H - 14) + '">€200</text><text x="' + (W - 10) + '" y="' + (H - 14) + '" text-anchor="end">€3,000</text><text x="30" y="' + (y(100) + 4) + '" text-anchor="end">€100</text><text x="30" y="' + (y(50) + 4) + '" text-anchor="end">€50</text></svg><div class="verdict ' + (f ? 'bad' : 'ok') + '" style="margin-top:8px"><span class="big">' + (f ? eur(f) : 'Free') + '</span><span>' + (ent ? 'Included by segment entitlement.' : f ? 'Surcharge for an order of ' + eur(sc.ov) + '. Under €1,000: €100. €1,000 to €1,500: €50.' : 'Above €1,500: transport is free.') + '</span></div>';
   }
-  calcInit.rules = function () { renderVL(); renderSC(); }; renderVL(); renderSC();
+  calcInit.ladder = renderVL; calcInit.rules = renderSC; renderVL(); renderSC();
 })();
 
 /* =========================================================
