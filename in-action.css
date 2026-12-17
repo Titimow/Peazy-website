@@ -190,7 +190,7 @@ body.ia .mnode.core .ic{background:var(--neo-y);border-color:var(--neo-y);color:
 .tabs button{font:inherit;font-size:14.5px;font-weight:500;min-height:42px;padding:0 18px;border-radius:10px;border:0;background:transparent;color:var(--mu);cursor:pointer;display:inline-flex;align-items:center;gap:9px;transition:.2s}
 .tabs button:hover{color:#fff;background:rgba(255,255,255,.06)}
 .tabs button[aria-selected=true]{background:linear-gradient(135deg,#F6D140,#FFE07A);color:var(--ink);box-shadow:0 0 30px -6px rgba(246,209,64,.7)}
-.cpanel{--wf-tot:#8B7CF6;--wf-end:#F6D140;--wf-up:#5EE6C3;--wf-dn:#FF6B8A;--wf-stroke:rgba(255,255,255,.55);display:none;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:28px;padding:28px;border-radius:22px}
+.cpanel{--wf-tot:#8B7CF6;--wf-end:#F6D140;--wf-up:#5EE6C3;--wf-dn:#FF6B8A;--wf-stroke:match;display:none;grid-template-columns:minmax(260px,.8fr) minmax(0,1.6fr);gap:28px;padding:28px;border-radius:22px}
 .cpanel.on{display:grid;animation:evin .4s ease both}
 .cpanel h3{font-size:22px;color:#fff;margin-bottom:6px;letter-spacing:-.02em}
 .cpanel .why{font-size:14.5px;line-height:1.6;color:var(--mu);margin-bottom:20px}
@@ -207,7 +207,8 @@ body.ia .mnode.core .ic{background:var(--neo-y);border-color:var(--neo-y);color:
 .vz{display:flex;flex-direction:column;gap:16px;min-width:0}
 .wf{width:100%;height:auto;display:block;overflow:visible}
 .wf rect{transition:y .45s cubic-bezier(.3,.8,.3,1),height .45s cubic-bezier(.3,.8,.3,1),fill .3s}
-.cpanel .wf rect{filter:drop-shadow(0 0 8px rgba(139,124,246,.4))}
+.cpanel .wf rect{fill-opacity:.22;filter:drop-shadow(0 0 7px currentColor)}
+.cpanel .wf rect.end{fill-opacity:.4}
 .wf text{font-family:Geist,system-ui,sans-serif}
 .wf .lbl{font-size:12px;fill:var(--mu);font-weight:500}
 .wf .val{font:600 12.5px var(--mono);fill:#fff;font-variant-numeric:tabular-nums}
@@ -241,7 +242,7 @@ table.ct td.r,table.ct th.r{text-align:right;font-family:var(--mono)}
 .btnrow{display:flex;gap:10px;flex-wrap:wrap}
 .btn.sm{min-height:44px;font-size:15px;padding:0 20px;cursor:pointer;font-family:inherit}
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-.stair{width:100%;height:auto;display:block}
+.stair{width:100%;max-width:520px;margin:0 auto;height:auto;display:block}
 .seg-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 16px}.seg-l{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--so);margin-right:4px}
 .vl-alt{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mu)}
 .ladder{width:100%;max-width:460px;margin:0 auto;height:auto;display:block;overflow:visible}

@@ -98,7 +98,9 @@ function Waterfall(host, opts) {
       b.r.setAttribute('x', x); b.r.setAttribute('width', w); b.r.setAttribute('y', top); b.r.setAttribute('height', h);
       b.r.style.y = top + 'px'; b.r.style.height = h + 'px';
       var col = it.total ? (it.end ? cv('--wf-end', '#F6D140') : cv('--wf-tot', '#23194A')) : (it.value >= 0 ? cv('--wf-up', '#9BD3C7') : cv('--wf-dn', '#F1A5B7'));
-      b.r.setAttribute('fill', col); b.r.setAttribute('stroke', cv('--wf-stroke', '#23194A')); b.r.setAttribute('stroke-width', it.total ? 2 : 1.5);
+      var sv = cv('--wf-stroke', '#23194A'), glass = sv === 'match';
+      b.r.setAttribute('fill', col); b.r.setAttribute('stroke', glass ? col : sv); b.r.setAttribute('stroke-width', glass ? 2 : it.total ? 2 : 1.5);
+      b.r.setAttribute('rx', glass ? 8 : 5); b.r.style.color = col; b.r.classList.toggle('end', !!it.end);
       b.v.setAttribute('x', x + w / 2); b.v.setAttribute('y', top - 7); b.v.textContent = it.text;
       b.l.setAttribute('x', x + w / 2); b.l.setAttribute('y', H - padB + 18);
       var words = it.label.split(' ');
@@ -183,7 +185,7 @@ var NODES = [
   { id: 'value', col: 'core', cls: 'mod a-value', ic: 'bulb', t: 'Value', s: 'Add-on · Price on value, sell on value', tags: ['c', 'a'], ph: 'road', phl: 'Add-on',
     what: 'For companies that want to move beyond cost-plus. Price on what the offer is worth to the customer, and help sales defend it. The coach advises, the rep decides.',
     inn: ['Value drivers per product', 'Customer and deal context'], out: ['Value-based prices', 'A value story for the rep'],
-    calc: ['Value ladders: price steps that follow value', 'Multipliers tied to product attributes'], agent: ['AI-guided setup of the value model', 'Sales coach for value selling'], impact: 'Up to +4 pt of price on top.', demo: { t: 'calc', id: 'ladder', l: 'Climb a value ladder' } },
+    calc: ['Value ladders: price steps that follow value', 'Multipliers tied to product attributes'], agent: ['AI-guided setup of the value model (roadmap)', 'Sales coach for value selling (roadmap)'], impact: 'Roadmap. Up to +4 pt of price on top.', demo: { t: 'calc', id: 'ladder', l: 'Climb a value ladder' } },
   { id: 'agents', col: 'core', cls: 'agentlayer', ic: 'bolt', t: 'Agent layer', s: 'Specialised agents on one shared substrate', tags: ['a'], ph: 'live',
     what: 'A crew of specialised agents works on the same price, customer, contract and quote graph. They read what people used to retype, spot what people used to miss and prepare what people used to write. They touch every step from source file to signed price, and all follow one rule: prepare, a person decides.',
     inn: ['Contract PDFs and messy price files', 'Rep calls and debriefs', 'Signals and breaches from the modules', 'Deal context from the CRM'], out: ['Price recommendations with the reason', 'Next best actions per account', 'Approval briefings', 'Price letters and customer communication', 'Answers with provenance in Claude and Gemini', 'Entries in the audit log, including why'],

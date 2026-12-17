@@ -49,6 +49,7 @@ header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--line);back
 .pz-logo img{height:40px;width:auto;display:block}
 .pz-logo span{font-size:36px;line-height:1;color:var(--ink)}
 /* lemon mark doubles as the P of the wordmark */
+.rm{display:inline-block;margin-left:8px;padding:3px 8px;border-radius:999px;border:1px dashed currentColor;font:600 10.5px/1.2 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;opacity:.8;white-space:nowrap}
 .pz-logo-p{gap:0;align-items:flex-end}
 .pz-logo-p img{height:46px}
 .pz-logo-p span{font-size:40px;margin-left:-5px;margin-bottom:-3px}
