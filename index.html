@@ -4,15 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Peazy · Pricing made easy</title>
-<meta name="description" content="Peazy is the pricing platform for B2B manufacturers and distributors. Protect and grow your margin on every deal, from price list to signed quote.">
+<meta name="description" content="Peazy is the pricing platform for B2B manufacturers and distributors. The brain behind every price. See where margin goes, keep prices right, and let sales quote with confidence, also inside Claude or Gemini.">
 <meta property="og:title" content="Peazy · Pricing made easy">
-<meta property="og:description" content="Peazy is the pricing platform for B2B manufacturers and distributors. Protect and grow your margin on every deal, from price list to signed quote.">
+<meta property="og:description" content="Peazy is the pricing platform for B2B manufacturers and distributors. The brain behind every price. See where margin goes, keep prices right, and let sales quote with confidence, also inside Claude or Gemini.">
 <link rel="icon" type="image/svg+xml" href="peazy-mark.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&amp;family=Geist:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="site-night.css">
+<link rel="stylesheet" href="brain.css">
 </head>
-<body>
+<body class="night">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20 H20 M7 20 V13 M12 20 V7 M17 20 V10"/></symbol>
 <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3 V6 M12 18 V21 M3 12 H6 M18 12 H21 M5.6 5.6 L7.8 7.8 M16.2 16.2 L18.4 18.4 M5.6 18.4 L7.8 16.2 M16.2 7.8 L18.4 5.6"/></symbol>
@@ -45,9 +47,9 @@
 <a href="value.html" class="a-value"><span class="ic "><svg class="icon"><use href="#i-bulb"/></svg></span><span><b>Value</b><small>Price and sell on what your offer is worth.</small></span></a>
 <a href="#platform" class="all"><span>Platform overview</span><span aria-hidden="true">→</span></a>
 </div></div>
+<a href="#chat">In your chat tool</a>
 <a href="#worth">What it's worth</a>
 <a href="#start">How you start</a>
-<a href="#why">Why Peazy</a>
 <a href="#faq">FAQ</a>
 </div>
 <div class="pz-nav-right">
@@ -57,48 +59,116 @@
 </nav>
 </header>
 
+<main>
 <!-- HERO -->
-<section id="top">
-<div class="wrap hero-c">
-<p class="eyebrow">pricing made easy</p>
-<h1>Protect and grow your margin on <span class="hl">every deal.</span></h1>
-<p class="hero-sub">Peazy is the pricing platform for B2B manufacturers and distributors. See where margin slips away, keep your prices right as costs move, and help sales quote with confidence.</p>
-<div class="ctas">
-<a href="#calculator" class="pz-open-calc btn btn-lemon">Calculate your upside</a>
-<a href="#platform" class="btn btn-ghost">Explore the platform</a>
+<section class="ia-hero" id="top">
+<div class="h3d" id="hero3d" aria-hidden="true"></div>
+<div class="h-labels" id="hero-labels"></div>
+<div class="h-grid" aria-hidden="true"></div>
+<div class="ia-wrap hero-wrap">
+<div class="hero-copy">
+<span class="ia-tag"><i class="live"></i>pricing made easy</span>
+<h1>The brain behind <span class="grad">every price</span>.</h1>
+<p class="lede">Peazy is the pricing platform for B2B manufacturers and distributors. It shows where margin slips away, keeps your prices right as costs move, and lets sales quote with confidence, right inside the tool they already use. Tap a region of the brain.</p>
+<div class="lobe-chips" role="group" aria-label="Peazy modules">
+<button type="button" data-region="0"><i style="background:#5EE6C3"></i>See</button>
+<button type="button" data-region="1"><i style="background:#F6D140"></i>Set</button>
+<button type="button" data-region="2"><i style="background:#9BCB4E"></i>Quote</button>
+<button type="button" data-region="3"><i style="background:#8B7CF6"></i>Value</button>
 </div>
-<div class="trust"><span>Connects to your ERP</span><span>Live within weeks</span><span>AI advises, your people decide</span></div>
-<div class="stage" aria-hidden="true">
-<div class="stage-bar"><i></i><i></i><i></i></div>
-<div class="stage-grid"><div class="mock a-insights" aria-hidden="true">
-<div class="mock-h"><span>Insights</span><i class="chipx warn">● Margin alert</i></div>
-<div class="bars"><i style="height:82%"></i><i class="dn" style="height:64%"></i><i class="dn" style="height:52%"></i><i class="up" style="height:68%"></i><i class="dn" style="height:57%"></i><i class="end" style="height:60%"></i></div>
-<div class="rows"><div><span class="sk" style="max-width:55%"></span><i class="chipx info">Peer view</i></div><div><span class="sk" style="max-width:40%"></span><i class="chipx lem">Act first</i></div></div>
-</div><div class="mock a-pm" aria-hidden="true">
-<div class="mock-h"><span>Price management</span><i class="chipx lem">Costs changed</i></div>
-<div class="rows"><div><span class="sk"></span><i class="chipx ok">✓ Updated</i></div><div><span class="sk" style="max-width:70%"></span><i class="chipx ok">✓ Updated</i></div><div><span class="sk" style="max-width:85%"></span><i class="chipx ok">✓ Updated</i></div><div><span class="sk" style="max-width:60%"></span><i class="chipx info">Scheduled</i></div></div>
-<div class="mock-f lem">One price list, always current</div>
-</div><div class="mock a-quote" aria-hidden="true">
-<div class="mock-h"><span>Quote</span><i class="chipx lem">What sales sees</i></div>
-<div class="rows"><div><span class="sk" style="max-width:65%"></span><i class="chipx ok">✓ In range</i></div><div><span class="sk"></span><i class="chipx ok">✓ In range</i></div><div><span class="sk" style="max-width:50%"></span><i class="chipx info">▲ Above target</i></div><div><span class="sk" style="max-width:75%"></span><i class="chipx ok">✓ In range</i></div></div>
-<div class="mock-f ok">Deal: ✓ no approval needed</div>
+<div class="lobe-panel" id="lobe-panel" aria-live="polite"></div>
+<div class="ctas"><a href="#calculator" class="pz-open-calc btn btn-lemon">Calculate your upside</a><a href="#chat" class="btn btn-ghost">See it in Claude or Gemini</a></div>
+<div class="trust"><span>Connects to your ERP</span><span>Live within weeks</span><span>Your people decide</span></div>
+</div>
+</div>
+</section>
+
+<!-- WHERE MARGIN GOES -->
+<section id="what" class="sec-grey">
+<div class="wrap">
+<div class="split">
+<div>
+<div class="head" style="margin-bottom:28px">
+<p class="eyebrow rv">where margin goes</p>
+<h2 class="rv">Between list price and invoice, margin leaks</h2>
+<p class="lede rv">In most B2B companies pricing, sales and leadership each work from their own numbers. So the money slips away in small steps, and nobody sees the total.</p>
+</div>
+<ul class="ticks rv">
+<li>Cost increases reach your prices too late.</li>
+<li>Discounts drift, deal after deal.</li>
+<li>Rebates run on their own, apart from criteria.</li>
+<li>Price lists carry manual errors.</li>
+<li>Hours disappear into spreadsheets, not into customers.</li>
+</ul>
+</div>
+<div class="glimpse rv a-insights"><div class="mock">
+<div class="mock-h"><span>From list price to invoice</span><i class="chipx warn">Illustrative</i></div>
+<div class="leak">
+<div><em>List price</em><i style="width:100%" class="t"></i><b>100</b></div>
+<div><em>Late cost pass-through</em><i style="width:94%" class="l"></i><b>−2.1</b></div>
+<div><em>Discount drift</em><i style="width:88%" class="l"></i><b>−3.4</b></div>
+<div><em>Rebates</em><i style="width:84%" class="l"></i><b>−1.6</b></div>
+<div><em>Price list errors</em><i style="width:83%" class="l"></i><b>−0.8</b></div>
+<div><em>Invoice price</em><i style="width:82%" class="e"></i><b>92.1</b></div>
+</div>
+<div class="mock-f lem">Every point you win back lands on your bottom line</div>
 </div></div>
 </div>
 </div>
 </section>
 
-<!-- WHAT WE DO -->
-<section id="what" class="sec-grey">
+<!-- HOW PEAZY CREATES VALUE -->
+<section id="principles" class="sec-white">
 <div class="wrap">
 <div class="head">
-<p class="eyebrow">what we do</p>
-<h2>From price list to signed quote, on one platform</h2>
-<p class="lede">In most B2B companies, pricing, sales and leadership each work from their own numbers. Along the way, cost increases arrive late, discounts drift and hours disappear into spreadsheets. Peazy brings it together.</p>
+<p class="eyebrow rv">how Peazy creates value</p>
+<h2 class="rv">Four ways Peazy puts margin back</h2>
 </div>
-<div class="g3">
-<div class="card pillar"><span class="num">1</span><h3>See where margin goes</h3><p>One clear view of what moves your margin and where it slips, so you know where to act first.</p></div>
-<div class="card pillar"><span class="num">2</span><h3>Keep every price right</h3><p>Prices that follow your costs and contracts, without the spreadsheet relay or the errors that come with it.</p></div>
-<div class="card pillar"><span class="num">3</span><h3>Quote with confidence</h3><p>Sales gets the right price at hand and sends quotes fast, with approvals only when they matter.</p></div>
+<div class="g4">
+<div class="card pillar rv spot"><span class="num">1</span><h3>See it first</h3><p>One clear view of what moves your margin, and a signal when a customer breaks their pattern.</p></div>
+<div class="card pillar rv d1 spot"><span class="num">2</span><h3>Set it once</h3><p>One price structure that follows your costs and contracts, without the spreadsheet relay.</p></div>
+<div class="card pillar rv d2 spot"><span class="num">3</span><h3>Quote with confidence</h3><p>Sales has the right price at hand and quotes fast. Approval only when a deal needs it.</p></div>
+<div class="card pillar rv d3 spot"><span class="num">4</span><h3>Price on value</h3><p>Charge for what your offer is worth to each segment. <span class="rm">Roadmap</span></p></div>
+</div>
+</div>
+</section>
+
+<!-- IN CLAUDE OR GEMINI -->
+<section id="chat" class="sec-grey">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow rv">in the tool your team already uses</p>
+<h2 class="rv">Ask in Claude or Gemini. Peazy answers.</h2>
+<p class="lede rv">Your people do not need another app. They ask in the enterprise chat tool they already have open, and Peazy answers with the numbers behind it, as a tile they can act on.</p>
+</div>
+<div class="chat-tabs rv" role="tablist" aria-label="Who is asking">
+<button type="button" role="tab" aria-selected="true" aria-controls="pane-rep">A sales rep</button>
+<button type="button" role="tab" aria-selected="false" aria-controls="pane-lead">A leader</button>
+</div>
+<div class="chat rv" aria-label="Illustrative chat example">
+<div class="chat-bar"><i></i><i></i><i></i><span>Claude · Gemini</span></div>
+<div class="chat-pane" id="pane-rep">
+<p class="you">I'm visiting Alpha Foods tomorrow. Where do I stand?</p>
+<div class="tile"><div class="tile-h"><b>Alpha Foods</b><i class="chipx info">Customer sheet</i></div>
+<div class="tile-g">
+<div><small>Price vs peers</small><strong>−4%</strong><span>below similar customers</span></div>
+<div><small>Room to move</small><strong>+3.5%</strong><span>inside your guardrails</span></div>
+<div><small>Signal</small><strong>Ordering later</strong><span>than their normal pattern</span></div>
+</div>
+<p class="tile-n">Suggested next step: raise the price on two lines, and ask about the delayed order.</p></div>
+</div>
+<div class="chat-pane" id="pane-lead" hidden>
+<p class="you">Where did we lose margin this quarter?</p>
+<div class="tile"><div class="tile-h"><b>Margin bridge, this quarter</b><i class="chipx info">Insights</i></div>
+<div class="tile-b"><div><i style="height:90%"></i><small>Last qtr</small></div><div><i class="dn" style="height:30%"></i><small>Discounts</small></div><div><i class="dn" style="height:22%"></i><small>Mix</small></div><div><i class="up" style="height:34%"></i><small>Price</small></div><div><i class="dn" style="height:18%"></i><small>Cost</small></div><div><i class="end" style="height:78%"></i><small>This qtr</small></div></div>
+<p class="tile-n">Biggest leak: discount drift in two customer segments. Ask me about any customer, product or rep.</p></div>
+</div>
+<p class="cap">Illustrative example, not actual product data.</p>
+</div>
+<div class="g3 chat-notes">
+<div class="rv"><b>Sales gets an action list</b><p>A short weekly list per rep, ranked by what is at stake, and a sheet for every customer visit.</p></div>
+<div class="rv d1"><b>Leaders can ask anything</b><p>Management can consult every insight, in Claude or Gemini, or in Peazy itself.</p></div>
+<div class="rv d2"><b>Your people decide</b><p>Peazy proposes inside your guardrails. It never changes a price on its own.</p></div>
 </div>
 </div>
 </section>
@@ -107,37 +177,37 @@
 <section id="platform" class="sec-white">
 <div class="wrap">
 <div class="head">
-<p class="eyebrow">the platform</p>
-<h2>One platform, three modules. Start where it hurts most.</h2>
-<p class="lede">Each module solves one part of the pricing puzzle and works on its own. Add the others when you're ready: they share the same core, so nothing gets rebuilt.</p>
+<p class="eyebrow rv">the platform</p>
+<h2 class="rv">One platform, three modules. Start where it hurts most.</h2>
+<p class="lede rv">Each module solves one part of the pricing puzzle and works on its own. Add the others when you're ready: they share the same core, so nothing gets rebuilt.</p>
 </div>
 <div class="g2">
-<a class="modcard a-insights" href="insights.html">
-<div class="modcard-top"><span class="ic "><svg class="icon"><use href="#i-bars"/></svg></span><div><span class="for">Module 1 · for Business leaders · Finance · Sales leaders</span><h3>Insights</h3></div></div>
+<a class="modcard a-insights rv spot" href="insights.html">
+<div class="modcard-top"><span class="ic "><svg class="icon"><use href="#i-bars"/></svg></span><div><span class="for">Module 1 · for Business leaders · Finance · Sales</span><h3>Insights</h3></div></div>
 <p class="tag">From looking back to acting first</p>
-<ul><li>See where margin leaks, by customer, product and sales rep.</li><li>Get a signal the moment a customer breaks their pattern.</li><li>Every signal comes with what is at stake, a suggested action and an owner.</li></ul>
+<ul><li>See where margin leaks, by customer, product and rep.</li><li>Management can consult every insight, also in Claude or Gemini.</li><li>Sales gets an action list and a sheet per customer.</li></ul>
 <span class="link-arrow">Explore Insights</span>
 </a>
-<a class="modcard a-pm" href="price-management.html">
+<a class="modcard a-pm rv d1 spot" href="price-management.html">
 <div class="modcard-top"><span class="ic "><svg class="icon"><use href="#i-gear"/></svg></span><div><span class="for">Module 2 · for Commercial directors · Pricing</span><h3>Price management</h3></div></div>
 <p class="tag">Set and keep the right price</p>
 <ul><li>One price structure for every customer</li><li>Cost and contract changes reach your prices on time</li><li>Clear guardrails for every type of deal</li></ul>
 <span class="link-arrow">Explore Price management</span>
 </a>
-<a class="modcard a-quote" href="quote.html">
+<a class="modcard a-quote rv spot" href="quote.html">
 <div class="modcard-top"><span class="ic "><svg class="icon"><use href="#i-send"/></svg></span><div><span class="for">Module 3 · for Sales leads · Sales reps</span><h3>Quote</h3></div></div>
 <p class="tag">Quote fast, inside the guardrails</p>
 <ul><li>The right price at hand while quoting</li><li>Approvals only when a deal really needs one</li><li>Past quotes and win guidance in one place</li></ul>
 <span class="link-arrow">Explore Quote</span>
 </a>
-<a class="modcard a-value" href="value.html">
+<a class="modcard a-value rv d1 spot" href="value.html">
 <div class="modcard-top"><span class="ic "><svg class="icon"><use href="#i-bulb"/></svg></span><div><span class="for">Add-on · for Leaders · Sales</span><h3>Value <span class="rm">Roadmap</span></h3></div></div>
 <p class="tag">Price on value, sell on value</p>
-<ul><li>Value ladders, then value-based pricing</li><li>An AI sales coach for value selling</li><li>AI-guided setup, no consulting project</li></ul>
+<ul><li>Value ladders, then value-based pricing</li><li>Help for sales to sell on value</li><li>Guided setup, no consulting project</li></ul>
 <span class="link-arrow">Explore Value</span>
 </a>
 </div>
-<div class="core"><span class="hand">one shared core</span><p>Your price data in one place, connected to your ERP. Every module builds on it.</p></div>
+<div class="core rv"><span class="hand">one shared core</span><p>Your price data in one place, connected to your ERP. Every module builds on it.</p></div>
 </div>
 </section>
 
@@ -168,14 +238,14 @@
 <section id="start" class="sec-grey">
 <div class="wrap">
 <div class="head">
-<p class="eyebrow">how you start</p>
-<h2>Start small, with your own numbers</h2>
-<p class="lede">No big-bang project. You begin with a Quick Scan and grow from there, one step at a time.</p>
+<p class="eyebrow rv">how you start</p>
+<h2 class="rv">Start small, with your own numbers</h2>
+<p class="lede rv">No big-bang project. You prove the value first, then grow one step at a time.</p>
 </div>
 <div class="g3 steps">
-<div class="card step"><span class="num">1</span><h3>Quick Scan</h3><p>Your own version of the value case, from your own data, in one week. The Quick Scan shows where margin leaked. Insights keeps watching, so you act before it happens again.</p><div class="dchips"><span>Fixed fee</span><span>Your invoice data</span></div></div>
-<div class="card step"><span class="num">2</span><h3>Start with one module</h3><p>Pick the module that solves your most pressing problem. Most companies begin with Insights.</p></div>
-<div class="card step"><span class="num">3</span><h3>Add when you're ready</h3><p>Every next module builds on the same core, so each step is smaller than the one before.</p></div>
+<div class="card step rv spot"><span class="num">1</span><h3>Quick Scan</h3><p>Your own version of the value case, from your own invoice data, in about 10 days. It shows where margin leaked and what it is worth.</p><div class="dchips"><span>Fixed fee</span><span>About 10 days</span></div></div>
+<div class="card step rv d1 spot"><span class="num">2</span><h3>Pilot on one segment</h3><p>Prove it on one part of your business, with clear gates. First on its own, then in the chat tool your team uses.</p></div>
+<div class="card step rv d2 spot"><span class="num">3</span><h3>Scale what works</h3><p>Add segments and modules on the same core, so each step is smaller than the one before.</p></div>
 </div>
 <div class="ctas" style="margin-top:32px"><a class="btn btn-lemon" href="mailto:timo@peazypricing.com?subject=Quick%20Scan">Ask for a Quick Scan</a></div>
 </div>
@@ -185,14 +255,14 @@
 <section id="why" class="sec-white">
 <div class="wrap">
 <div class="head">
-<p class="eyebrow">why Peazy</p>
-<h2>Easy to start, easy to trust</h2>
+<p class="eyebrow rv">why Peazy</p>
+<h2 class="rv">Easy to start, easy to trust</h2>
 </div>
 <div class="g4">
-<div class="card"><span class="ic "><svg class="icon"><use href="#i-people"/></svg></span><h3>Built by pricing people</h3><p>By pricing experts, for business owners, commercial leaders and sales teams.</p></div>
-<div class="card"><span class="ic "><svg class="icon"><use href="#i-link"/></svg></span><h3>Connects to your ERP</h3><p>Peazy works with the system you already run. No replacement needed.</p></div>
-<div class="card"><span class="ic "><svg class="icon"><use href="#i-bolt"/></svg></span><h3>Fast to deploy</h3><p>AI maps and cleans your data. Your team validates, then you're live.</p></div>
-<div class="card d"><span class="ic "><svg class="icon"><use href="#i-badge"/></svg></span><p>AI guides your team and coaches your sales reps, but never changes prices on its own.</p><span class="hand">you stay in control</span></div>
+<div class="card rv spot"><span class="ic "><svg class="icon"><use href="#i-people"/></svg></span><h3>Built by pricing people</h3><p>By pricing experts, for business owners, commercial leaders and sales teams.</p></div>
+<div class="card rv d1 spot"><span class="ic "><svg class="icon"><use href="#i-link"/></svg></span><h3>Connects to your ERP</h3><p>Peazy works with the system you already run. No replacement needed.</p></div>
+<div class="card rv d2 spot"><span class="ic "><svg class="icon"><use href="#i-bolt"/></svg></span><h3>Fast to deploy</h3><p>AI maps and cleans your data. Your team validates, then you're live.</p></div>
+<div class="card d rv d3"><span class="ic "><svg class="icon"><use href="#i-badge"/></svg></span><p>AI advises and prepares, but never changes prices on its own.</p><span class="hand">you stay in control</span></div>
 </div>
 </div>
 </section>
@@ -207,10 +277,11 @@
 <div class="faq">
 <details><summary>Who is Peazy for?</summary><p>B2B manufacturers and distributors who want to protect and grow their margin. Business owners and commercial leaders use it to see and steer margin, pricing teams to manage prices, and sales teams to quote.</p></details>
 <details><summary>Do we need to replace our ERP?</summary><p>No. Peazy connects to the ERP you already have and works alongside it.</p></details>
+<details><summary>Can my team use it in Claude or Gemini?</summary><p>Yes. Your people can ask in the enterprise chat tool they already use, and Peazy answers with the numbers behind it. Management can consult every insight there too.</p></details>
 <details><summary>Do we need all modules?</summary><p>No. Start with the one module that solves your most pressing problem and add the others when you're ready. They all run on the same core.</p></details>
-<details><summary>How fast can we be live?</summary><p>Insights can be live within weeks, starting from your invoice data. A Quick Scan gives you your own value case in one week.</p></details>
-<details><summary>Does the AI change our prices?</summary><p>Never on its own. AI helps map your data, guides the setup and coaches your sales reps. Your people make the decisions.</p></details>
-<details><summary>What does a Quick Scan involve?</summary><p>You share your invoice data, and within a week you get your own version of the value case: where margin slips and what it is worth. It comes at a fixed fee.</p></details>
+<details><summary>How fast can we be live?</summary><p>Insights can be live within weeks, starting from your invoice data. A Quick Scan gives you your own value case in about 10 days.</p></details>
+<details><summary>Does the AI change our prices?</summary><p>Never on its own. AI helps map your data and prepares proposals inside your guardrails. Your people make the decisions.</p></details>
+<details><summary>What does a Quick Scan involve?</summary><p>You share your invoice data, and in about 10 days you get your own version of the value case: where margin slips and what it is worth. It comes at a fixed fee.</p></details>
 </div>
 </div>
 </section>
@@ -219,7 +290,7 @@
 <section id="contact" class="sec-ink">
 <div class="wrap band">
 <img src="peazy-mark-reversed.svg" alt="">
-<h2>Ready to make pricing <span class="hl" style="color:var(--ink)">easy peazy?</span></h2>
+<h2>Ready to make pricing <span class="hl">easy peazy?</span></h2>
 <p class="lede">See what better pricing is worth to your business in under a minute, or start with a Quick Scan on your own data.</p>
 <div class="ctas" style="justify-content:center">
 <a href="#calculator" class="pz-open-calc btn btn-lemon">Calculate your upside</a>
@@ -228,11 +299,13 @@
 <p class="alt">or write to <a href="mailto:timo@peazypricing.com">timo@peazypricing.com</a></p>
 </div>
 </section>
+</main>
+
 <footer>
 <div class="foot">
 <div class="foot-brand"><img src="peazy-lockup-reversed.svg" alt="Peazy"><p class="hand">pricing made easy</p></div>
 <div><h4>Platform</h4><nav aria-label="Platform"><a href="insights.html">Insights</a><a href="price-management.html">Price management</a><a href="quote.html">Quote</a><a href="value.html">Value</a></nav></div>
-<div><h4>Company</h4><nav aria-label="Company"><a href="#why">Why Peazy</a><a href="#faq">FAQ</a></nav></div>
+<div><h4>Company</h4><nav aria-label="Company"><a href="#why">Why Peazy</a><a href="#chat">In your chat tool</a><a href="#faq">FAQ</a></nav></div>
 <div><h4>Get started</h4><nav aria-label="Get started"><a href="#start">Quick Scan</a><a href="#calculator" class="pz-open-calc">Calculate your upside</a><a href="mailto:timo@peazypricing.com">timo@peazypricing.com</a></nav></div>
 <small>© 2026 Peazy. All rights reserved.</small>
 </div>
@@ -443,5 +516,10 @@
 </script>
 <script>if (location.hash === '#calculator') { var o = document.querySelector('.pz-open-calc'); if (o) o.click(); }</script>
 <script src="site.js"></script>
+<script src="site-fx.js"></script>
+<script>
+(function(){var t=document.querySelectorAll(".chat-tabs button"),p=document.querySelectorAll(".chat-pane");t.forEach(function(b){b.addEventListener("click",function(){t.forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});p.forEach(function(q){q.hidden=q.id!==b.getAttribute("aria-controls")})})})})();
+</script>
+<script type="module" src="brain.js"></script>
 </body>
 </html>
