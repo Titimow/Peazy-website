@@ -152,10 +152,7 @@ body.night .foot nav a:hover{color:#fff}
 body.night .foot small{border-top-color:rgba(190,180,255,.12)}
 body.night .foot-brand p{color:var(--neo-y)}
 
-/* calculator stays a light paper card on the dark page */
-body.night #pz-calc{color-scheme:light}
-body.night #pz-calc a{color:#5444AC}
-body.night #pz-calc::backdrop{background:rgba(5,3,20,.78)}
+/* calculator: styles live in index.html */
 
 /* reveal on scroll (only when JS marked the page) */
 .fx .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
